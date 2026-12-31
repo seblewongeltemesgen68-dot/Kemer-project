@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mizan — The Gematria Scale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@500;600;700;800&family=Noto+Serif+Ethiopic:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-outer: #090b12;
+            --bg-board: #121722;
+            --bg-arena: #171e2b;
+            --amber: #f59e0b;
+            --amber-light: #fde68a;
+            --cyan: #38bdf8;
+            --cyan-bright: #22d3ee;
+            --violet: #a855f7;
+            --emerald: #34d399;
+            --coral: #f87171;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background-color: var(--bg-outer);
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.14), transparent 45%),
+                radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.14), transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.1), transparent 50%);
+            font-family: 'Inter', 'Noto Serif Ethiopic', sans-serif;
+            color: var(--text-main);
+        }
+
+        .board-shell {
+            position: relative;
+            width: 100%;
+            max-width: 1040px;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(125deg, #22d3ee 0%, #3b82f6 35%, #a855f7 75%, #ec4899 100%);
+            box-shadow:
+                0 0 36px rgba(34, 211, 238, 0.18),
+                0 0 48px rgba(168, 85, 247, 0.16),
+                0 26px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .board-inner {
+            background: radial-gradient(circle at 50% 0%, #1c2436 0%, #101520 75%);
+            border-radius: 22px;
+            padding: 20px 24px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .top-header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-1px);
+        }
+
+        .nav-pill-amber {
+            justify-self: start;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1.5px solid rgba(245, 158, 11, 0.65);
+            color: #fcd34d;
+            box-shadow: 0 0 16px rgba(245, 158, 11, 0.22);
+        }
+
+        .nav-pill-cyan {
+            justify-self: end;
+            background: rgba(34, 211, 238, 0.12);
+            border: 1.5px solid rgba(34, 211, 238, 0.65);
+            color: #bae6fd;
+            box-shadow: 0 0 16px rgba(34, 211, 238, 0.22);
+        }
+
+        .game-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(18px, 2.5vw, 28px);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-align: center;
+            background: linear-gradient(180deg, #fffbeb 0%, #fde68a 55%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.35));
+        }
+
+        .level-divider {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2px 0;
+        }
+
+        .level-divider::before {
+            content: "";
+            position: absolute;
+            inset-x: 0;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(34, 211, 238, 0.15), #22d3ee 32%, #f59e0b 50%, #a855f7 68%, rgba(168, 85, 247, 0.15));
+        }
+
+        .level-badge {
+            position: relative;
+            z-index: 1;
+            padding: 4px 18px;
+            border-radius: 999px;
+            background: #141a27;
+            border: 1.5px solid #f59e0b;
+            color: #fef3c7;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+        }
+
+        .hud-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: rgba(15, 20, 32, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 14px;
+            padding: 11px 16px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .hud-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: clamp(14px, 1.6vw, 18px);
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hud-item + .hud-item {
+            border-left: 1px solid rgba(148, 163, 184, 0.22);
+        }
+
+        .hud-time { color: #bae6fd; text-shadow: 0 0 12px rgba(56, 189, 248, 0.35); }
+        .hud-score { color: #fde68a; text-shadow: 0 0 12px rgba(245, 158, 11, 0.35); }
+        .hud-best { color: #a7f3d0; text-shadow: 0 0 12px rgba(52, 211, 153, 0.35); }
+
+        .arena-box {
+            position: relative;
+            background: linear-gradient(180deg, rgba(24, 32, 48, 0.9) 0%, rgba(15, 20, 31, 0.95) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 18px;
+            padding: 16px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .arena-top-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .mode-chip {
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(34, 211, 238, 0.65);
+            background: rgba(34, 211, 238, 0.1);
+            color: #bae6fd;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.22);
+        }
+
+        .clue-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .scale-stage {
+            width: 100%;
+            max-width: 760px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .scale-svg {
+            width: 100%;
+            height: auto;
+            max-height: 290px;
+            overflow: visible;
+        }
+
+        #scale-beam-group {
+            transform-origin: 380px 88px;
+            transform: rotate(-4.5deg);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #left-pan-assembly {
+            transform-origin: 170px 104px;
+            transform: rotate(4.5deg);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #right-pan-assembly {
+            transform-origin: 590px 72px;
+            transform: rotate(4.5deg);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        .gem-token-gold {
+            fill: url(#gemGoldFill);
+            stroke: #fde68a;
+            stroke-width: 2;
+            filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.55));
+        }
+
+        .gem-token-violet {
+            fill: url(#gemVioletFill);
+            stroke: #e9d5ff;
+            stroke-width: 2;
+            filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.55));
+        }
+
+        .gem-token-cyan {
+            fill: url(#gemCyanFill);
+            stroke: #bae6fd;
+            stroke-width: 2;
+            filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.55));
+        }
+
+        .footer-controls {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            padding-top: 8px;
+        }
+
+        .center-actions {
+            grid-column: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hint-wrapper {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hint-tooltip {
+            position: absolute;
+            top: -22px;
+            padding: 2px 9px;
+            border-radius: 6px;
+            background: rgba(30, 27, 24, 0.95);
+            border: 1px solid rgba(245, 158, 11, 0.65);
+            color: #fde68a;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: transform 0.14s ease, filter 0.15s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+        }
+
+        .action-btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-hint {
+            background: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.35), rgba(180, 83, 9, 0.25));
+            border: 1.5px solid #fbbf24;
+            color: #fef3c7;
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.32);
+        }
+
+        .btn-undo {
+            background: radial-gradient(circle at 50% 30%, rgba(168, 85, 247, 0.32), rgba(107, 33, 168, 0.24));
+            border: 1.5px solid #c084fc;
+            color: #f3e8ff;
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.3);
+        }
+
+        .btn-clear {
+            background: radial-gradient(circle at 50% 30%, rgba(244, 63, 94, 0.32), rgba(159, 18, 57, 0.24));
+            border: 1.5px solid #fb7185;
+            color: #ffe4e6;
+            box-shadow: 0 0 18px rgba(244, 63, 94, 0.3);
+        }
+
+        .btn-keyboard {
+            grid-column: 3;
+            justify-self: end;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 50% 30%, rgba(34, 211, 238, 0.28), rgba(14, 116, 144, 0.24));
+            border: 1.5px solid #38bdf8;
+            color: #e0f2fe;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.32);
+            cursor: pointer;
+            transition: transform 0.14s ease, filter 0.15s ease;
+        }
+
+        .btn-keyboard:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.14);
+        }
+
+        .mizan-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(6, 9, 16, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .mizan-overlay.open { display: flex; }
+        .mizan-modal {
+            width: 100%;
+            max-width: 680px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: #121826;
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            border-radius: 20px;
+            padding: 20px;
+            color: #f1f5f9;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+        }
+        .mizan-modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        .mizan-close-btn {
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(251, 113, 133, 0.5);
+            color: #fecdd3;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .mizan-kbd-drawer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 50;
+            background: rgba(10, 14, 24, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1.5px solid rgba(56, 189, 248, 0.5);
+            padding: 14px 18px 18px;
+            transform: translateY(100%);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.75);
+        }
+        .mizan-kbd-drawer.open { transform: translateY(0); }
+        .mizan-kbd-inner { max-width: 1040px; margin: 0 auto; }
+        .mizan-kbd-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .mizan-filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+        .mizan-filter-btn {
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .mizan-filter-btn.active {
+            background: #22d3ee;
+            color: #090b12;
+            border-color: #22d3ee;
+        }
+        .mizan-kbd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+            gap: 8px;
+        }
+        .mizan-key {
+            padding: 8px 6px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(148, 163, 184, 0.3);
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .mizan-key:hover { transform: translateY(-2px); }
+        .mizan-key.tier-units { border-color: rgba(251, 191, 36, 0.55); color: #fde68a; }
+        .mizan-key.tier-tens { border-color: rgba(56, 189, 248, 0.55); color: #bae6fd; }
+        .mizan-key.tier-hundreds { border-color: rgba(192, 132, 252, 0.55); color: #e9d5ff; }
+        .mizan-key.hinted {
+            border-color: #34d399;
+            box-shadow: 0 0 16px rgba(52, 211, 153, 0.65);
+            background: rgba(16, 185, 129, 0.18);
+        }
+        .mizan-key-char { font-family: "Noto Serif Ethiopic", serif; font-size: 19px; font-weight: 800; line-height: 1.1; }
+        .mizan-key-val { font-size: 10px; font-weight: 700; opacity: 0.9; font-variant-numeric: tabular-nums; }
+        .mizan-study-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 8px;
+        }
+        .mizan-study-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .mizan-mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+        .mizan-mode-btn {
+            padding: 10px 8px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(148, 163, 184, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .mizan-mode-btn.active {
+            background: rgba(245, 158, 11, 0.22);
+            border-color: #fbbf24;
+            color: #fef3c7;
+        }
+
+        @media (max-width: 680px) {
+            .top-header {
+                grid-template-columns: 1fr 1fr;
+            }
+            .game-title {
+                grid-column: 1 / -1;
+                order: -1;
+            }
+            .footer-controls {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+            .center-actions, .btn-keyboard {
+                grid-column: 1;
+                justify-self: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="board-shell">
+        <div class="board-inner">
+
+            <header class="top-header">
+                <button id="study-btn" type="button" class="nav-pill nav-pill-amber">
+                    <span>📜</span>
+                    <span>STUDY CHART</span>
+                </button>
+
+                <h1 class="game-title">MIZAN — THE GEMATRIA SCALE</h1>
+
+                <button id="settings-btn" type="button" class="nav-pill nav-pill-cyan">
+                    <span>⚙️</span>
+                    <span>SETTINGS</span>
+                </button>
+            </header>
+
+            <div class="level-divider">
+                <span id="level-badge" class="level-badge">LEVEL 1</span>
+            </div>
+
+            <section class="hud-bar">
+                <div class="hud-item hud-time">
+                    <span>⏱</span>
+                    <span>TIME: <strong id="hud-time">60s</strong></span>
+                </div>
+                <div class="hud-item hud-score">
+                    <span>SCORE: <strong id="hud-score">0</strong></span>
+                </div>
+                <div class="hud-item hud-best">
+                    <span>☆</span>
+                    <span>BEST: <strong id="hud-best">0</strong></span>
+                </div>
+            </section>
+
+            <main class="arena-box">
+                <div class="arena-top-row">
+                    <span class="mode-chip">BALANCE SCALE</span>
+                    <span id="clue-label" class="clue-text">Clue: Match the left pan's weight</span>
+                </div>
+
+                <div class="scale-stage">
+                    <svg viewBox="0 0 760 285" class="scale-svg">
+                        <defs>
+                            <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#f59e0b"/>
+                                <stop offset="45%" stop-color="#22d3ee"/>
+                                <stop offset="100%" stop-color="#a855f7"/>
+                            </linearGradient>
+
+                            <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#fbbf24"/>
+                                <stop offset="50%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#38bdf8"/>
+                            </linearGradient>
+
+                            <linearGradient id="leftPanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(245, 158, 11, 0.08)"/>
+                                <stop offset="100%" stop-color="rgba(245, 158, 11, 0.36)"/>
+                            </linearGradient>
+
+                            <linearGradient id="rightPanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(34, 211, 238, 0.08)"/>
+                                <stop offset="100%" stop-color="rgba(34, 211, 238, 0.34)"/>
+                            </linearGradient>
+
+                            <linearGradient id="gemGoldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#d97706"/>
+                                <stop offset="100%" stop-color="#78350f"/>
+                            </linearGradient>
+                            <linearGradient id="gemVioletFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#7e22ce"/>
+                                <stop offset="100%" stop-color="#3b0764"/>
+                            </linearGradient>
+                            <linearGradient id="gemCyanFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0284c7"/>
+                                <stop offset="100%" stop-color="#082f49"/>
+                            </linearGradient>
+
+                            <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <path d="M292 256 L468 256 L454 242 L306 242 Z" fill="#161d2e" stroke="url(#pillarGrad)" stroke-width="2.2" filter="url(#neonGlow)"/>
+                        <path d="M324 242 L436 242 L416 226 L344 226 Z" fill="#1b2438" stroke="url(#pillarGrad)" stroke-width="2"/>
+
+                        <rect x="371" y="66" width="18" height="160" rx="4" fill="#141b2b" stroke="url(#pillarGrad)" stroke-width="2.4" filter="url(#neonGlow)"/>
+                        <line x1="380" y1="74" x2="380" y2="220" stroke="#fde68a" stroke-width="1.2" opacity="0.7"/>
+
+                        <polygon points="380,26 392,48 380,64 368,48" fill="#141b2b" stroke="#fbbf24" stroke-width="2.2" filter="url(#neonGlow)"/>
+
+                        <g id="scale-beam-group">
+                            <rect x="170" y="83" width="420" height="10" rx="5" fill="#161e31" stroke="url(#beamGrad)" stroke-width="2.4" filter="url(#neonGlow)"/>
+                            <circle cx="170" cy="88" r="6" fill="#141b2b" stroke="#fbbf24" stroke-width="2.2"/>
+                            <circle cx="590" cy="88" r="6" fill="#141b2b" stroke="#38bdf8" stroke-width="2.2"/>
+
+                            <g id="left-pan-assembly">
+                                <line x1="170" y1="94" x2="96" y2="188" stroke="#fbbf24" stroke-width="2" filter="url(#neonGlow)"/>
+                                <line x1="170" y1="94" x2="244" y2="188" stroke="#fbbf24" stroke-width="2" filter="url(#neonGlow)"/>
+                                <line x1="170" y1="94" x2="170" y2="188" stroke="#fbbf24" stroke-width="1.4" opacity="0.65"/>
+
+                                <g id="left-pan-tokens"></g>
+
+                                <ellipse cx="170" cy="188" rx="76" ry="11" fill="rgba(245, 158, 11, 0.14)" stroke="#fbbf24" stroke-width="2" filter="url(#neonGlow)"/>
+                                <path d="M94 188 Q170 226 246 188 Z" fill="url(#leftPanGrad)" stroke="#fbbf24" stroke-width="2.2" filter="url(#neonGlow)"/>
+                                <text x="170" y="206" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="800" letter-spacing="0.06em">LEFT PAN</text>
+
+                                <rect x="112" y="220" width="116" height="24" rx="7" fill="rgba(30, 27, 22, 0.9)" stroke="rgba(245, 158, 11, 0.55)" stroke-width="1.2"/>
+                                <text id="left-total-svg" x="170" y="236" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800">Left Total: 150</text>
+                            </g>
+
+                            <g id="right-pan-assembly">
+                                <line x1="590" y1="94" x2="516" y2="188" stroke="#38bdf8" stroke-width="2" filter="url(#neonGlow)"/>
+                                <line x1="590" y1="94" x2="664" y2="188" stroke="#38bdf8" stroke-width="2" filter="url(#neonGlow)"/>
+                                <line x1="590" y1="94" x2="590" y2="188" stroke="#38bdf8" stroke-width="1.4" opacity="0.65"/>
+
+                                <g id="right-pan-tokens"></g>
+
+                                <ellipse cx="590" cy="188" rx="76" ry="11" fill="rgba(34, 211, 238, 0.14)" stroke="#38bdf8" stroke-width="2" filter="url(#neonGlow)"/>
+                                <path d="M514 188 Q590 226 666 188 Z" fill="url(#rightPanGrad)" stroke="#38bdf8" stroke-width="2.2" filter="url(#neonGlow)"/>
+                                <text x="590" y="206" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="800" letter-spacing="0.06em">RIGHT PAN</text>
+
+                                <rect x="532" y="220" width="116" height="24" rx="7" fill="rgba(18, 26, 40, 0.9)" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1.2"/>
+                                <text id="right-total-svg" x="590" y="236" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="800">Right Total: 0</text>
+                            </g>
+                        </g>
+
+                        <circle id="pivot-ring" cx="380" cy="88" r="13" fill="#141b2b" stroke="#fbbf24" stroke-width="2.5" filter="url(#neonGlow)"/>
+                        <circle id="pivot-core" cx="380" cy="88" r="5" fill="#38bdf8"/>
+                    </svg>
+                </div>
+            </main>
+
+            <footer class="footer-controls">
+                <div class="center-actions">
+                    <div class="hint-wrapper">
+                        <span id="hint-badge" class="hint-tooltip">+150 needed</span>
+                        <button id="hint-btn" type="button" class="action-btn btn-hint">
+                            <span>💡</span>
+                            <span>HINT</span>
+                        </button>
+                    </div>
+
+                    <button id="undo-btn" type="button" class="action-btn btn-undo">
+                        <span>↩</span>
+                        <span>UNDO</span>
+                    </button>
+
+                    <button id="clear-btn" type="button" class="action-btn btn-clear">
+                        <span>✕</span>
+                        <span>CLEAR</span>
+                    </button>
+                </div>
+
+                <button id="keyboard-btn" type="button" class="btn-keyboard">
+                    <span>KEYBOARD</span>
+                    <span>⌨️</span>
+                </button>
+            </footer>
+
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const BEST_STORAGE_KEY = "mizan_gematria_best_v1";
+
+        const ABUGIDA_LETTERS = [
+<<<<<<< HEAD
+            { char: "አ", base: 1, tier: "units", keys: ["a1","1"] },
+            { char: "በ", base: 2, tier: "units", keys: ["b"] },
+            { char: "ገ", base: 3, tier: "units", keys: ["g"] },
+            { char: "ደ", base: 4, tier: "units", keys: ["d"] },
+            { char: "ሀ", base: 5, tier: "units", keys: ["h5", "5"] },
+            { char: "ወ", base: 6, tier: "units", keys: ["w"] },
+            { char: "ዘ", base: 7, tier: "units", keys: ["z"] },
+            { char: "ሐ", base: 8, tier: "units", keys: ["h8", "8"] },
+            { char: "ጠ", base: 9, tier: "units", keys: ["t"] },
+=======
+            { char: "አ", base: 1, tier: "units", keys: ["a"] },
+            { char: "በ", base: 2, tier: "units", keys: ["b"] },
+            { char: "ገ", base: 3, tier: "units", keys: ["g"] },
+            { char: "ደ", base: 4, tier: "units", keys: ["d"] },
+            { char: "ሀ", base: 5, tier: "units", keys: ["h"] },
+            { char: "ወ", base: 6, tier: "units", keys: ["w"] },
+            { char: "ዘ", base: 7, tier: "units", keys: ["z"] },
+            { char: "ሐ", base: 8, tier: "units", keys: ["8", "hh"] },
+            { char: "ጠ", base: 9, tier: "units", keys: ["t", "tt"] },
+>>>>>>> 6463a8d767c7e58c3d8026760c3dfbcb478ee6dc
+            { char: "የ", base: 10, tier: "tens", keys: ["y"] },
+            { char: "ከ", base: 20, tier: "tens", keys: ["k"] },
+            { char: "ለ", base: 30, tier: "tens", keys: ["l"] },
+            { char: "መ", base: 40, tier: "tens", keys: ["m"] },
+            { char: "ነ", base: 50, tier: "tens", keys: ["n"] },
+<<<<<<< HEAD
+            { char: "ሰ", base: 60, tier: "tens", keys: ["s60", "60"] },
+            { char: "ዐ", base: 70, tier: "tens", keys: ["a70", "70"] },
+            { char: "ፈ", base: 80, tier: "tens", keys: ["f"] },
+            { char: "ጸ", base: 90, tier: "tens", keys: ["90", "90"] },
+            { char: "ቀ", base: 100, tier: "hundreds", keys: ["q"] },
+            { char: "ረ", base: 200, tier: "hundreds", keys: ["r"] },
+            { char: "ሠ", base: 300, tier: "hundreds", keys: ["s300", "300"] },
+            { char: "ተ", base: 400, tier: "hundreds", keys: ["te"] },
+            { char: "ኀ", base: 500, tier: "hundreds", keys: ["h500"] },
+            { char: "ፀ", base: 600, tier: "hundreds", keys: ["ts600", "600"] },
+            { char: "ጰ", base: 700, tier: "hundreds", keys: ["p700",] },
+            { char: "ፐ", base: 800, tier: "hundreds", keys: ["p800","space"] }
+=======
+            { char: "ሰ", base: 60, tier: "tens", keys: ["s"] },
+            { char: "ዐ", base: 70, tier: "tens", keys: ["q", "7"] },
+            { char: "ፈ", base: 80, tier: "tens", keys: ["f"] },
+            { char: "ጸ", base: 90, tier: "tens", keys: ["c", "ts"] },
+            { char: "ቀ", base: 100, tier: "hundreds", keys: ["x"] },
+            { char: "ረ", base: 200, tier: "hundreds", keys: ["r"] },
+            { char: "ሠ", base: 300, tier: "hundreds", keys: ["v", "sw"] },
+            { char: "ተ", base: 400, tier: "hundreds", keys: ["te"] },
+            { char: "ኀ", base: 500, tier: "hundreds", keys: ["xh"] },
+            { char: "ፀ", base: 600, tier: "hundreds", keys: ["tz"] },
+            { char: "ጰ", base: 700, tier: "hundreds", keys: ["pa"] },
+            { char: "ፐ", base: 800, tier: "hundreds", keys: ["p", "pe"] }
+>>>>>>> 6463a8d767c7e58c3d8026760c3dfbcb478ee6dc
+        ];
+
+        class BegenaSound {
+            constructor() {
+                this.ctx = null;
+                this.master = null;
+                this.playing = false;
+                this.loopId = null;
+                this.step = 0;
+                this.notes = [73.42, 82.41, 98.00, 110.00, 146.83, 164.81, 220.00];
+                this.pattern = [0, 2, 4, 2, 1, 0, 3, 4, 6, 4, 2, 0];
+            }
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                    this.master = this.ctx.createGain();
+                    this.master.gain.value = 0.4;
+                    this.master.connect(this.ctx.destination);
+                }
+                if (this.ctx.state === "suspended") this.ctx.resume();
+            }
+            setVolume(val) {
+                if (this.master && this.ctx) {
+                    this.master.gain.setTargetAtTime(parseFloat(val), this.ctx.currentTime, 0.05);
+                }
+            }
+            pluck(freq, dur = 2.2, vel = 0.24) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(freq, now);
+
+                const env = this.ctx.createGain();
+                env.gain.setValueAtTime(0.0001, now);
+                env.gain.linearRampToValueAtTime(vel, now + 0.02);
+                env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+                osc.connect(env);
+                env.connect(this.master);
+                osc.start(now);
+                osc.stop(now + dur + 0.05);
+            }
+            toggle() {
+                this.init();
+                if (this.playing) {
+                    this.playing = false;
+                    clearTimeout(this.loopId);
+                    return false;
+                }
+                this.playing = true;
+                const tick = () => {
+                    if (!this.playing) return;
+                    this.pluck(this.notes[this.pattern[this.step % this.pattern.length]], 2.4, 0.22);
+                    this.step++;
+                    this.loopId = setTimeout(tick, 800);
+                };
+                tick();
+                return true;
+            }
+            winChime() {
+                try {
+                    this.init();
+                    [293.66, 369.99, 440, 587.33].forEach((f, idx) => {
+                        setTimeout(() => this.pluck(f, 0.9, 0.24), idx * 75);
+                    });
+                } catch (_) {}
+            }
+            errorThud() {
+                try {
+                    this.init();
+                    this.pluck(73.42, 0.4, 0.28);
+                } catch (_) {}
+            }
+        }
+
+        const begena = new BegenaSound();
+
+        const state = {
+            mode: "easy",
+            filter: "all",
+            leftLetters: [],
+            rightLetters: [],
+            score: 0,
+            solved: 0,
+            timeLeft: 60,
+            active: false,
+            timerId: null,
+            keyBuffer: "",
+            hintedChar: null,
+            best: { easy: 0, medium: 0, hard: 0 }
+        };
+
+        function mountOverlays() {
+            const container = document.createElement("div");
+            container.innerHTML = `
+                <div id="mizan-kbd-drawer" class="mizan-kbd-drawer" aria-hidden="true">
+                    <div class="mizan-kbd-inner">
+                        <div class="mizan-kbd-top">
+                            <div class="mizan-filter-row">
+                                <button type="button" class="mizan-filter-btn active" data-tier="all">ALL (26)</button>
+                                <button type="button" class="mizan-filter-btn" data-tier="units">UNITS (1–9)</button>
+                                <button type="button" class="mizan-filter-btn" data-tier="tens">TENS (10–90)</button>
+                                <button type="button" class="mizan-filter-btn" data-tier="hundreds">HUNDREDS (100–800)</button>
+                            </div>
+                            <button type="button" id="mizan-kbd-close" class="mizan-close-btn">✕ CLOSE</button>
+                        </div>
+                        <div id="mizan-kbd-grid" class="mizan-kbd-grid"></div>
+                    </div>
+                </div>
+
+                <div id="mizan-study-overlay" class="mizan-overlay">
+                    <div class="mizan-modal">
+                        <div class="mizan-modal-head">
+                            <h2 style="font-family:Cinzel,serif;font-size:17px;color:#fde68a;">📜 ABUGIDA STUDY CHART</h2>
+                            <button type="button" id="mizan-study-close" class="mizan-close-btn">✕</button>
+                        </div>
+                        <div id="mizan-study-list" class="mizan-study-grid"></div>
+                    </div>
+                </div>
+
+                <div id="mizan-settings-overlay" class="mizan-overlay">
+                    <div class="mizan-modal" style="max-width:440px;">
+                        <div class="mizan-modal-head">
+                            <h2 style="font-family:Cinzel,serif;font-size:17px;color:#bae6fd;">⚙️ SETTINGS</h2>
+                            <button type="button" id="mizan-settings-close" class="mizan-close-btn">✕</button>
+                        </div>
+                        <div style="margin-bottom:16px;">
+                            <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:#94a3b8;text-transform:uppercase;">Gematria Mode</div>
+                            <div class="mizan-mode-grid">
+                                <button type="button" class="mizan-mode-btn active" data-mode="easy">EASY (v)</button>
+                                <button type="button" class="mizan-mode-btn" data-mode="medium">REVERSE</button>
+                                <button type="button" class="mizan-mode-btn" data-mode="hard">SQUARED (v²)</button>
+                            </div>
+                        </div>
+                        <div style="padding-top:14px;border-top:1px solid rgba(148,163,184,0.2);">
+                            <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:#94a3b8;text-transform:uppercase;margin-bottom:8px;">Begena Ambient Sound</div>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <button type="button" id="mizan-begena-btn" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(52,211,153,0.5);background:rgba(16,185,129,0.15);color:#a7f3d0;font-size:12px;font-weight:800;cursor:pointer;">▶ PLAY BEGENA</button>
+                                <input type="range" id="mizan-begena-vol" min="0" max="1" step="0.05" value="0.4" style="flex:1;accent-color:#22d3ee;cursor:pointer;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="mizan-gameover-overlay" class="mizan-overlay">
+                    <div class="mizan-modal" style="max-width:420px;text-align:center;">
+                        <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#38bdf8;margin-bottom:4px;">ROUND COMPLETE</div>
+                        <h2 style="font-family:Cinzel,serif;font-size:24px;color:#fde68a;">TIME'S UP!</h2>
+                        <p id="mizan-gameover-summary" style="font-size:13px;color:#cbd5e1;margin-top:10px;"></p>
+                        <button type="button" id="mizan-restart-btn" style="margin-top:18px;padding:11px 24px;border-radius:12px;border:none;background:linear-gradient(90deg,#fbbf24,#22d3ee);color:#090b12;font-weight:800;font-size:13px;cursor:pointer;">PLAY AGAIN</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(container);
+        }
+
+        function getValueMap() {
+            const reversedBases = ABUGIDA_LETTERS.map(x => x.base).reverse();
+            const map = {};
+            ABUGIDA_LETTERS.forEach((item, index) => {
+                let val = item.base;
+                if (state.mode === "medium") val = reversedBases[index];
+                else if (state.mode === "hard") val = item.base * item.base;
+                map[item.char] = { ...item, val };
+            });
+            return map;
+        }
+
+        function sumLetters(chars) {
+            const map = getValueMap();
+            return chars.reduce((acc, ch) => acc + (map[ch]?.val || 0), 0);
+        }
+
+        function createSvgEl(tag, attrs = {}) {
+            const el = document.createElementNS(SVG_NS, tag);
+            for (const [k, v] of Object.entries(attrs)) {
+                el.setAttribute(k, String(v));
+            }
+            return el;
+        }
+
+        function renderPanTokens(groupId, chars, startX, isRightInteractive) {
+            const group = document.getElementById(groupId);
+            if (!group) return;
+            group.innerHTML = "";
+
+            if (!chars.length) {
+                if (isRightInteractive) {
+                    const prompt = createSvgEl("text", {
+                        x: 590,
+                        y: 168,
+                        "text-anchor": "middle",
+                        fill: "#94a3b8",
+                        "font-size": "12",
+                        "font-weight": "600"
+                    });
+                    prompt.textContent = "[ Tap or Type Letters ]";
+                    group.appendChild(prompt);
+                }
+                return;
+            }
+
+            const map = getValueMap();
+            const tokenW = 48;
+            const gap = 10;
+            const totalW = chars.length * tokenW + (chars.length - 1) * gap;
+            const originX = startX - totalW / 2;
+
+            chars.forEach((ch, idx) => {
+                const info = map[ch] || { char: ch, val: 0, tier: "units" };
+                const x = originX + idx * (tokenW + gap);
+                const y = 134;
+
+                const g = createSvgEl("g", { transform: `translate(${x}, ${y})` });
+                if (isRightInteractive) {
+                    g.style.cursor = "pointer";
+                    g.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        if (!state.active) return;
+                        state.rightLetters.splice(idx, 1);
+                        updateUI();
+                    });
+                }
+
+                const cls = info.tier === "hundreds"
+                    ? "gem-token-violet"
+                    : (info.tier === "tens" ? "gem-token-cyan" : "gem-token-gold");
+
+                const poly = createSvgEl("polygon", {
+                    points: "10,0 38,0 48,10 48,38 38,48 10,48 0,38 0,10",
+                    class: cls
+                });
+
+                const charTxt = createSvgEl("text", {
+                    x: 24,
+                    y: 25,
+                    "text-anchor": "middle",
+                    fill: "#f8fafc",
+                    "font-family": "Noto Serif Ethiopic, serif",
+                    "font-size": "20",
+                    "font-weight": "800"
+                });
+                charTxt.textContent = info.char;
+
+                const valTxt = createSvgEl("text", {
+                    x: 24,
+                    y: 41,
+                    "text-anchor": "middle",
+                    fill: "#e2e8f0",
+                    "font-size": "11",
+                    "font-weight": "800"
+                });
+                valTxt.textContent = info.val.toLocaleString();
+
+                g.append(poly, charTxt, valTxt);
+                group.appendChild(g);
+            });
+        }
+
+        function updateScaleRotation(leftVal, rightVal) {
+            const diff = leftVal - rightVal;
+            const maxDeg = 7.5;
+            const rawDeg = leftVal > 0 ? (diff / leftVal) * maxDeg : 0;
+            const deg = Math.max(-maxDeg, Math.min(maxDeg, rawDeg));
+
+            const beam = document.getElementById("scale-beam-group");
+            const leftPan = document.getElementById("left-pan-assembly");
+            const rightPan = document.getElementById("right-pan-assembly");
+            const pivotRing = document.getElementById("pivot-ring");
+            const pivotCore = document.getElementById("pivot-core");
+
+            if (beam) beam.style.transform = `rotate(${deg.toFixed(2)}deg)`;
+            if (leftPan) leftPan.style.transform = `rotate(${(-deg).toFixed(2)}deg)`;
+            if (rightPan) rightPan.style.transform = `rotate(${(-deg).toFixed(2)}deg)`;
+
+            if (pivotRing && pivotCore) {
+                if (diff === 0) {
+                    pivotRing.setAttribute("stroke", "#34d399");
+                    pivotCore.setAttribute("fill", "#34d399");
+                } else if (diff < 0) {
+                    pivotRing.setAttribute("stroke", "#fb7185");
+                    pivotCore.setAttribute("fill", "#fb7185");
+                } else {
+                    pivotRing.setAttribute("stroke", "#fbbf24");
+                    pivotCore.setAttribute("fill", "#38bdf8");
+                }
+            }
+        }
+
+        function renderKeyboard() {
+            const grid = document.getElementById("mizan-kbd-grid");
+            if (!grid) return;
+            const map = getValueMap();
+            const list = state.filter === "all"
+                ? ABUGIDA_LETTERS
+                : ABUGIDA_LETTERS.filter(x => x.tier === state.filter);
+
+            grid.innerHTML = "";
+            list.forEach(item => {
+                const info = map[item.char];
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `mizan-key tier-${item.tier}${state.hintedChar === item.char ? " hinted" : ""}`;
+                btn.innerHTML = `
+                    <span class="mizan-key-char">${item.char}</span>
+                    <span class="mizan-key-val">${info.val.toLocaleString()}</span>
+                `;
+                btn.addEventListener("click", () => addRightLetter(item.char));
+                grid.appendChild(btn);
+            });
+        }
+
+        function addRightLetter(char) {
+            if (!state.active) return;
+            if (state.rightLetters.length >= 4) return;
+            state.rightLetters.push(char);
+            if (state.hintedChar === char) state.hintedChar = null;
+            begena.pluck(260 + Math.random() * 180, 0.35, 0.14);
+            updateUI();
+        }
+
+        function nextRound() {
+            state.rightLetters = [];
+            state.hintedChar = null;
+            state.keyBuffer = "";
+
+            const pool = [...ABUGIDA_LETTERS].sort(() => Math.random() - 0.5);
+            state.leftLetters = [pool[0].char, pool[1].char];
+            updateUI();
+        }
+
+        function checkWinOrOverweight(leftVal, rightVal) {
+            if (!state.active) return;
+
+            if (rightVal === leftVal) {
+                state.active = false;
+                clearInterval(state.timerId);
+                begena.winChime();
+
+                state.solved++;
+                const mult = state.mode === "hard" ? 3 : (state.mode === "medium" ? 2 : 1);
+                state.score += 100 * mult;
+                state.timeLeft = Math.min(99, state.timeLeft + 4);
+
+                if (state.score > state.best[state.mode]) {
+                    state.best[state.mode] = state.score;
+                    try {
+                        localStorage.setItem(BEST_STORAGE_KEY, JSON.stringify(state.best));
+                    } catch (_) {}
+                }
+
+                updateHud();
+                setTimeout(() => {
+                    state.active = true;
+                    startTimer();
+                    nextRound();
+                }, 650);
+            } else if (rightVal > leftVal) {
+                begena.errorThud();
+                const pan = document.getElementById("right-pan-assembly");
+                if (pan) {
+                    pan.style.filter = "drop-shadow(0 0 12px rgba(244, 63, 94, 0.85))";
+                    setTimeout(() => { pan.style.filter = ""; }, 350);
+                }
+            }
+        }
+
+        function updateHud() {
+            const timeEl = document.getElementById("hud-time");
+            const scoreEl = document.getElementById("hud-score");
+            const bestEl = document.getElementById("hud-best");
+            const levelEl = document.getElementById("level-badge");
+
+            if (timeEl) timeEl.textContent = `${state.timeLeft}s`;
+            if (scoreEl) scoreEl.textContent = state.score.toLocaleString();
+            if (bestEl) bestEl.textContent = state.best[state.mode].toLocaleString();
+            if (levelEl) {
+                const suffix = state.mode === "hard" ? " (v²)" : (state.mode === "medium" ? " (REV)" : "");
+                levelEl.textContent = `LEVEL 1${suffix}`;
+            }
+        }
+
+        function updateUI() {
+            const leftVal = sumLetters(state.leftLetters);
+            const rightVal = sumLetters(state.rightLetters);
+            const needed = Math.max(0, leftVal - rightVal);
+
+            const leftSvg = document.getElementById("left-total-svg");
+            const rightSvg = document.getElementById("right-total-svg");
+            const hintBadge = document.getElementById("hint-badge");
+
+            if (leftSvg) leftSvg.textContent = `Left Total: ${leftVal.toLocaleString()}`;
+            if (rightSvg) rightSvg.textContent = `Right Total: ${rightVal.toLocaleString()}`;
+            if (hintBadge) hintBadge.textContent = `+${needed.toLocaleString()} needed`;
+
+            renderPanTokens("left-pan-tokens", state.leftLetters, 170, false);
+            renderPanTokens("right-pan-tokens", state.rightLetters, 590, true);
+            updateScaleRotation(leftVal, rightVal);
+            renderKeyboard();
+            updateHud();
+            checkWinOrOverweight(leftVal, rightVal);
+        }
+
+        function startTimer() {
+            clearInterval(state.timerId);
+            state.timerId = setInterval(() => {
+                if (!state.active) return;
+                state.timeLeft--;
+                updateHud();
+                if (state.timeLeft <= 0) {
+                    state.active = false;
+                    clearInterval(state.timerId);
+                    const summary = document.getElementById("mizan-gameover-summary");
+                    const overlay = document.getElementById("mizan-gameover-overlay");
+                    if (summary) {
+                        summary.textContent = `You balanced ${state.solved} scale${state.solved === 1 ? "" : "s"} for ${state.score.toLocaleString()} points.`;
+                    }
+                    if (overlay) overlay.classList.add("open");
+                }
+            }, 1000);
+        }
+
+        function startNewSession() {
+            state.score = 0;
+            state.solved = 0;
+            state.timeLeft = 60;
+            state.active = true;
+            const overlay = document.getElementById("mizan-gameover-overlay");
+            if (overlay) overlay.classList.remove("open");
+            startTimer();
+            nextRound();
+        }
+
+        function setKeyboardDrawerOpen(open) {
+            const drawer = document.getElementById("mizan-kbd-drawer");
+            if (!drawer) return;
+            drawer.classList.toggle("open", open);
+            drawer.setAttribute("aria-hidden", String(!open));
+        }
+
+        function openStudyModal() {
+            const list = document.getElementById("mizan-study-list");
+            const overlay = document.getElementById("mizan-study-overlay");
+            if (!list || !overlay) return;
+            const map = getValueMap();
+            list.innerHTML = ABUGIDA_LETTERS.map(item => `
+                <div class="mizan-study-card">
+                    <span style="font-family:'Noto Serif Ethiopic',serif;font-size:18px;color:#fde68a;">${item.char}</span>
+                    <span style="color:#bae6fd;font-variant-numeric:tabular-nums;">${map[item.char].val.toLocaleString()}</span>
+                </div>
+            `).join("");
+            overlay.classList.add("open");
+        }
+
+        function handleKeydown(e) {
+            if (e.key === "Escape") {
+                setKeyboardDrawerOpen(false);
+                document.getElementById("mizan-study-overlay")?.classList.remove("open");
+                document.getElementById("mizan-settings-overlay")?.classList.remove("open");
+                return;
+            }
+            const anyModalOpen =
+                document.getElementById("mizan-study-overlay")?.classList.contains("open") ||
+                document.getElementById("mizan-settings-overlay")?.classList.contains("open") ||
+                document.getElementById("mizan-gameover-overlay")?.classList.contains("open");
+            if (anyModalOpen || !state.active) return;
+
+            const key = e.key.toLowerCase();
+            if (key === "backspace") {
+                state.rightLetters.pop();
+                updateUI();
+                return;
+            }
+            if (!/^[a-z0-9]$/.test(key)) return;
+
+            state.keyBuffer = (state.keyBuffer + key).slice(-2);
+            const sorted = [...ABUGIDA_LETTERS].sort(
+                (a, b) => Math.max(...b.keys.map(k => k.length)) - Math.max(...a.keys.map(k => k.length))
+            );
+            for (const item of sorted) {
+                if (item.keys.some(alias => state.keyBuffer.endsWith(alias))) {
+                    state.keyBuffer = "";
+                    addRightLetter(item.char);
+                    return;
+                }
+            }
+        }
+
+        function bindControls() {
+            document.getElementById("keyboard-btn")?.addEventListener("click", () => {
+                const drawer = document.getElementById("mizan-kbd-drawer");
+                setKeyboardDrawerOpen(!drawer?.classList.contains("open"));
+            });
+
+            document.getElementById("right-pan-assembly")?.addEventListener("click", () => {
+                setKeyboardDrawerOpen(true);
+            });
+
+            document.getElementById("mizan-kbd-close")?.addEventListener("click", () => {
+                setKeyboardDrawerOpen(false);
+            });
+
+            document.querySelectorAll(".mizan-filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.filter = btn.dataset.tier;
+                    document.querySelectorAll(".mizan-filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+                    renderKeyboard();
+                });
+            });
+
+            document.getElementById("hint-btn")?.addEventListener("click", () => {
+                if (!state.active) return;
+                const needed = sumLetters(state.leftLetters) - sumLetters(state.rightLetters);
+                if (needed <= 0) return;
+                const map = getValueMap();
+                const candidate = [...ABUGIDA_LETTERS]
+                    .reverse()
+                    .find(item => map[item.char].val <= needed);
+                if (candidate) {
+                    state.hintedChar = candidate.char;
+                    setKeyboardDrawerOpen(true);
+                    renderKeyboard();
+                }
+            });
+
+            document.getElementById("undo-btn")?.addEventListener("click", () => {
+                if (!state.active || !state.rightLetters.length) return;
+                state.rightLetters.pop();
+                updateUI();
+            });
+
+            document.getElementById("clear-btn")?.addEventListener("click", () => {
+                if (!state.active || !state.rightLetters.length) return;
+                state.rightLetters = [];
+                updateUI();
+            });
+
+            document.getElementById("study-btn")?.addEventListener("click", openStudyModal);
+            document.getElementById("mizan-study-close")?.addEventListener("click", () => {
+                document.getElementById("mizan-study-overlay")?.classList.remove("open");
+            });
+
+            document.getElementById("settings-btn")?.addEventListener("click", () => {
+                document.getElementById("mizan-settings-overlay")?.classList.add("open");
+            });
+            document.getElementById("mizan-settings-close")?.addEventListener("click", () => {
+                document.getElementById("mizan-settings-overlay")?.classList.remove("open");
+            });
+
+            document.querySelectorAll(".mizan-mode-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.mode = btn.dataset.mode;
+                    document.querySelectorAll(".mizan-mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+                    document.getElementById("mizan-settings-overlay")?.classList.remove("open");
+                    startNewSession();
+                });
+            });
+
+            document.getElementById("mizan-begena-btn")?.addEventListener("click", (e) => {
+                const playing = begena.toggle();
+                e.currentTarget.textContent = playing ? "❚❚ PAUSE BEGENA" : "▶ PLAY BEGENA";
+            });
+
+            document.getElementById("mizan-begena-vol")?.addEventListener("input", (e) => {
+                begena.setVolume(e.target.value);
+            });
+
+            document.getElementById("mizan-restart-btn")?.addEventListener("click", startNewSession);
+            document.addEventListener("keydown", handleKeydown);
+        }
+
+        try {
+            const saved = JSON.parse(localStorage.getItem(BEST_STORAGE_KEY) || "{}");
+            state.best = { ...state.best, ...saved };
+        } catch (_) {}
+
+        mountOverlays();
+        bindControls();
+        startNewSession();
+    })();
+    </script>
+</body>
+</html>

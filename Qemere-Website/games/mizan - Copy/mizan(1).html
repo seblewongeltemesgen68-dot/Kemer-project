@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-device-mode="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mizan — Gematria Scale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@500;600;700;800&family=Noto+Serif+Ethiopic:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* =================================================================
+               BACKGROUND IMAGES — Replace paths or URLs below as needed
+               ================================================================= */
+            --custom-bg-image: url("assets/images/faws.png");
+            --custom-bg-image-birana: url("assets/images/fawsb.png");
+
+            --bg-outer: #090b12;
+            --bg-board: #121722;
+            --bg-panel: #151c2c;
+            --amber: #f59e0b;
+            --amber-light: #fde68a;
+            --cyan: #38bdf8;
+            --cyan-bright: #22d3ee;
+            --violet: #a855f7;
+            --emerald: #34d399;
+            --coral: #f87171;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(148, 163, 184, 0.28);
+            --frame-grad: linear-gradient(125deg, #22d3ee 0%, #3b82f6 35%, #a855f7 75%, #ec4899 100%);
+            --board-grad: radial-gradient(circle at 50% 0%, #1c2436 0%, #101520 75%);
+            --arena-grad: linear-gradient(180deg, rgba(24, 32, 48, 0.92) 0%, rgba(15, 20, 31, 0.96) 100%);
+            --dock-bg: rgba(10, 14, 24, 0.96);
+            --focus-ring: #fde68a;
+            --pill-amber-bg: rgba(245, 158, 11, 0.12);
+            --pill-amber-border: rgba(245, 158, 11, 0.65);
+            --pill-amber-text: #fcd34d;
+            --pill-cyan-bg: rgba(34, 211, 238, 0.12);
+            --pill-cyan-border: rgba(34, 211, 238, 0.65);
+            --pill-cyan-text: #bae6fd;
+            --scale-pillar-bg: #141b2b;
+            --scale-pan-text-left: #fef3c7;
+            --scale-pan-text-right: #e0f2fe;
+            --scale-total-bg: rgba(18, 26, 40, 0.9);
+            --token-text: #f8fafc;
+            --token-sub: #e2e8f0;
+            --check-bg: linear-gradient(90deg, #34d399, #22d3ee);
+            --check-text: #090b12;
+            --filter-active-bg: #22d3ee;
+            --filter-active-text: #090b12;
+            --balance-accent: #34d399;
+            --level-accent: #fde68a;
+            --level-border: #f59e0b;
+        }
+
+        html[data-theme="birana"] {
+            --bg-outer: #e5d5b5;
+            --bg-board: #f5ebd4;
+            --bg-panel: #efe2c4;
+            --amber: #9a5b13;
+            --amber-light: #6b3b07;
+            --cyan: #0e7490;
+            --cyan-bright: #0891b2;
+            --violet: #7f1d1d;
+            --emerald: #0e7490;
+            --coral: #991b1b;
+            --text-main: #1c140d;
+            --text-muted: #5c4b3b;
+            --border-subtle: rgba(107, 68, 35, 0.34);
+            --frame-grad: linear-gradient(125deg, #0e7490 0%, #9a5b13 38%, #991b1b 72%, #1c140d 100%);
+            --board-grad: radial-gradient(circle at 50% 0%, #fdf8ec 0%, #ecd9b6 85%);
+            --arena-grad: linear-gradient(180deg, rgba(252, 246, 232, 0.96) 0%, rgba(236, 218, 185, 0.98) 100%);
+            --dock-bg: rgba(246, 235, 212, 0.98);
+            --focus-ring: #0e7490;
+            --pill-amber-bg: rgba(153, 27, 27, 0.1);
+            --pill-amber-border: rgba(153, 27, 27, 0.65);
+            --pill-amber-text: #7f1d1d;
+            --pill-cyan-bg: rgba(14, 116, 144, 0.12);
+            --pill-cyan-border: rgba(14, 116, 144, 0.65);
+            --pill-cyan-text: #0e7490;
+            --scale-pillar-bg: #ebd8b4;
+            --scale-pan-text-left: #4a2805;
+            --scale-pan-text-right: #0e4a5c;
+            --scale-total-bg: rgba(248, 240, 222, 0.95);
+            --token-text: #fffbeb;
+            --token-sub: #fef3c7;
+            --check-bg: linear-gradient(90deg, #0e7490, #155e75);
+            --check-text: #fffbeb;
+            --filter-active-bg: #991b1b;
+            --filter-active-text: #fffbeb;
+            --balance-accent: #0891b2;
+            --level-accent: #6b3b07;
+            --level-border: #9a5b13;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        html, body {
+            min-height: 100dvh;
+            background-color: var(--bg-outer);
+            color: var(--text-main);
+            font-family: 'Inter', 'Noto Serif Ethiopic', sans-serif;
+            touch-action: manipulation;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        body {
+            display: flex; flex-direction: column; align-items: center;
+            padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+            position: relative; overflow-x: hidden;
+        }
+        html[data-theme="dark"] body {
+            background-image:
+                radial-gradient(circle at 50% 48%, rgba(9, 11, 18, 0.82) 0%, rgba(9, 11, 18, 0.46) 66%, rgba(9, 11, 18, 0.16) 100%),
+                var(--custom-bg-image),
+                radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.14), transparent 45%),
+                radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.14), transparent 45%);
+            background-size: cover, cover, auto, auto;
+            background-position: center, center, top left, top right;
+            background-attachment: fixed;
+        }
+        html[data-theme="birana"] body {
+            background-image:
+                radial-gradient(circle at 50% 48%, rgba(245, 235, 212, 0.84) 0%, rgba(236, 218, 185, 0.50) 68%, rgba(229, 213, 181, 0.20) 100%),
+                var(--custom-bg-image-birana),
+                repeating-linear-gradient(0deg, rgba(107, 68, 35, 0.03) 0px, rgba(107, 68, 35, 0.03) 1px, transparent 1px, transparent 28px);
+            background-size: cover, cover, auto;
+            background-position: center, center, top;
+            background-attachment: fixed;
+        }
+
+        .birana-motes { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0; transition: opacity 0.5s ease; overflow: hidden; }
+        html[data-theme="birana"] .birana-motes { opacity: 1; }
+        .birana-mote { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(14, 116, 144, 0.35), rgba(154, 91, 19, 0.2), transparent 72%); animation: floatMote 12s infinite ease-in-out; }
+        @keyframes floatMote { 0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.35; } 50% { transform: translateY(-28px) translateX(14px) scale(1.25); opacity: 0.78; } }
+        :focus-visible { outline: 2.5px solid var(--focus-ring); outline-offset: 2px; }
+
+        .app-shell { position: relative; z-index: 1; width: 100%; max-width: 1100px; min-height: calc(100dvh - 16px - env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+        @media (max-width: 768px) { .app-shell { height: calc(100dvh - 16px - env(safe-area-inset-bottom)); display: grid; grid-template-rows: minmax(0, 60%) minmax(0, 1fr); } }
+        html[data-device-mode="mobile"] .app-shell { max-width: 500px; height: calc(100dvh - 16px - env(safe-area-inset-bottom)); display: grid; grid-template-rows: minmax(0, 60%) minmax(0, 1fr); }
+        html[data-device-mode="pc"] .app-shell { max-width: 1120px; height: auto; min-height: calc(100dvh - 16px); display: flex; flex-direction: column; }
+
+        .board-shell { position: relative; border-radius: 22px; padding: 2px; background: var(--frame-grad); box-shadow: 0 0 32px rgba(34, 211, 238, 0.16), 0 20px 50px rgba(0, 0, 0, 0.55); display: flex; min-height: 0; }
+        html[data-theme="birana"] .board-shell { box-shadow: 0 10px 30px rgba(28, 20, 13, 0.22), inset 0 0 18px rgba(154, 91, 19, 0.18); }
+        .board-inner { flex: 1; min-height: 0; background: var(--board-grad); border-radius: 20px; padding: 10px 16px 12px; display: flex; flex-direction: column; gap: 8px; position: relative; overflow-y: auto; }
+        html[data-theme="birana"] .board-inner::before, html[data-theme="birana"] .board-inner::after { content: "❖"; position: absolute; font-size: 15px; color: rgba(153, 27, 27, 0.45); pointer-events: none; }
+        html[data-theme="birana"] .board-inner::before { top: 8px; left: 10px; }
+        html[data-theme="birana"] .board-inner::after { top: 8px; right: 10px; }
+
+        .top-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; }
+        .header-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .nav-pill { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 5px 11px; border-radius: 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; cursor: pointer; transition: transform 0.14s ease, filter 0.15s ease; }
+        .nav-pill:hover { transform: translateY(-1px); filter: brightness(1.1); }
+        .nav-pill-amber { background: var(--pill-amber-bg); border: 1.5px solid var(--pill-amber-border); color: var(--pill-amber-text); }
+        .nav-pill-cyan { background: var(--pill-cyan-bg); border: 1.5px solid var(--pill-cyan-border); color: var(--pill-cyan-text); }
+        .nav-pill-violet { background: rgba(168, 85, 247, 0.16); border: 1.5px solid rgba(192, 132, 252, 0.72); color: #e9d5ff; }
+        html[data-theme="birana"] .nav-pill-violet { background: rgba(127, 29, 29, 0.1); border-color: rgba(127, 29, 29, 0.55); color: #7f1d1d; }
+
+        .game-title { font-family: 'Cinzel', serif; font-size: clamp(14px, 2.2vw, 23px); font-weight: 800; letter-spacing: 0.04em; text-align: center; background: linear-gradient(180deg, #fffbeb 0%, #fde68a 55%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        html[data-theme="birana"] .game-title { background: linear-gradient(180deg, #991b1b 0%, #1c140d 65%, #0e7490 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .level-divider { position: relative; display: flex; align-items: center; justify-content: center; }
+        .level-divider::before { content: ""; position: absolute; inset-x: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--cyan) 28%, var(--level-border) 50%, var(--violet) 72%, transparent); opacity: 0.75; }
+        .level-badge { position: relative; z-index: 1; padding: 2px 14px; border-radius: 999px; background: var(--bg-panel); border: 1.5px solid var(--level-border); color: var(--level-accent); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; transition: border-color 0.25s ease, color 0.25s ease; }
+
+        .hud-bar { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 6px 10px; font-variant-numeric: tabular-nums; }
+        .hud-item { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: clamp(11px, 1.4vw, 14px); font-weight: 800; }
+        .hud-item + .hud-item { border-left: 1px solid var(--border-subtle); }
+        .hud-time { color: var(--cyan); position: relative; }
+        .hud-score { color: var(--amber-light); }
+        .hud-streak { color: var(--violet); }
+        .hud-best { color: var(--emerald); }
+
+        .timer-refresh-btn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--cyan); background: rgba(56, 189, 248, 0.14); color: var(--cyan); font-size: 12px; font-weight: 800; cursor: pointer; opacity: 0; transform: scale(0.85); transition: opacity 0.18s ease, transform 0.18s ease, background 0.15s ease; }
+        .hud-time:hover .timer-refresh-btn, .timer-refresh-btn:focus-visible, .timer-refresh-btn.always-show { opacity: 1; transform: scale(1); }
+        .timer-refresh-btn:hover { background: var(--cyan); color: var(--check-text); }
+        @media (hover: none), (max-width: 768px) { .timer-refresh-btn { opacity: 1; transform: scale(1); } }
+        html[data-device-mode="mobile"] .timer-refresh-btn { opacity: 1; transform: scale(1); }
+
+        .arena-box { flex: 1; min-height: 0; position: relative; background: var(--arena-grad); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 8px 14px 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.22); }
+        .arena-top-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .mode-chip { padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--pill-cyan-border); background: var(--pill-cyan-bg); color: var(--pill-cyan-text); font-size: 11px; font-weight: 800; letter-spacing: 0.05em; }
+        .tier-chip { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-subtle); background: rgba(148, 163, 184, 0.1); color: var(--text-muted); font-size: 10px; font-weight: 800; letter-spacing: 0.05em; }
+
+        .scale-stage { width: 100%; max-width: 720px; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; }
+        .scale-svg { width: 100%; height: 100%; max-height: 235px; overflow: visible; }
+        #scale-beam-group { transform-origin: 380px 88px; transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+        #left-pan-assembly { transform-origin: 170px 88px; transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+        #right-pan-assembly { transform-origin: 590px 88px; transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+        .pan-interactive { cursor: pointer; }
+        .scale-balanced-glow { filter: drop-shadow(0 0 14px var(--balance-accent)) !important; }
+        .gem-token-gold { fill: url(#gemGoldFill); stroke: #fde68a; stroke-width: 2; }
+        .gem-token-violet { fill: url(#gemVioletFill); stroke: #e9d5ff; stroke-width: 2; }
+        .gem-token-cyan { fill: url(#gemCyanFill); stroke: #bae6fd; stroke-width: 2; }
+
+        /* Idle / Start Overlay inside Arena (prevents auto-start countdown) */
+        .arena-start-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            border-radius: 15px;
+            background: rgba(9, 11, 18, 0.56);
+            backdrop-filter: blur(3px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+        html[data-theme="birana"] .arena-start-overlay {
+            background: rgba(245, 235, 212, 0.64);
+        }
+        .arena-start-overlay[hidden] { display: none; }
+        .start-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 10px 26px;
+            border-radius: 999px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            background: var(--check-bg);
+            color: var(--check-text);
+            font-family: 'Cinzel', serif;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            box-shadow: 0 8px 26px rgba(34, 211, 238, 0.35);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .start-cta-btn:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.08); }
+        .start-cta-btn.pulse { animation: startPulse 0.45s ease; }
+        @keyframes startPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+        .start-sub { font-size: 11px; font-weight: 700; color: var(--text-main); opacity: 0.9; }
+
+        .status-banner { width: 100%; min-height: 24px; padding: 3px 10px; border-radius: 9px; font-size: 11px; font-weight: 800; text-align: center; border: 1px solid var(--border-subtle); background: rgba(148, 163, 184, 0.08); color: var(--text-main); }
+        .status-banner[data-tone="warn"] { border-color: var(--coral); color: var(--coral); background: rgba(185, 28, 28, 0.12); }
+        .status-banner[data-tone="ok"] { border-color: var(--balance-accent); color: var(--balance-accent); background: rgba(14, 116, 144, 0.14); }
+
+        .input-dock { flex: 1; background: var(--dock-bg); border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.22); }
+        .dock-controls { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+
+        .native-input { width: 100%; min-height: 42px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--cyan); background: var(--bg-panel); color: var(--text-main); font-family: "Noto Serif Ethiopic", "Inter", sans-serif; font-size: 16px; font-weight: 700; user-select: text; }
+        .action-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: space-between; }
+        .action-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .action-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; cursor: pointer; border: 1.5px solid var(--border-subtle); background: var(--bg-panel); color: var(--text-main); transition: transform 0.12s ease, filter 0.15s ease; }
+        .action-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.1); }
+        .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-icon-only { min-width: 44px; min-height: 40px; padding: 6px 14px; }
+        .btn-hint { border-color: var(--amber); color: var(--amber-light); }
+        .btn-undo { border-color: var(--violet); }
+        .btn-clear { border-color: var(--coral); color: var(--coral); }
+        .btn-check { background: var(--check-bg); border-color: transparent; color: var(--check-text); }
+        .btn-keyboard { border-color: var(--cyan); color: var(--cyan); }
+
+        .kbd-section { display: flex; flex-direction: column; gap: 6px; }
+        .kbd-section[hidden] { display: none; }
+        .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+        .filter-btn { padding: 4px 11px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-panel); color: var(--text-muted); font-size: 11px; font-weight: 800; cursor: pointer; }
+        .filter-btn.active { background: var(--filter-active-bg); color: var(--filter-active-text); border-color: var(--filter-active-bg); }
+        .kbd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
+        .mizan-key { padding: 6px 4px; border-radius: 10px; background: var(--bg-panel); border: 1.5px solid var(--border-subtle); color: var(--text-main); display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.15s ease; }
+        .mizan-key:hover { transform: translateY(-2px); }
+        .mizan-key.tier-units { border-color: var(--amber); }
+        .mizan-key.tier-tens { border-color: var(--cyan); }
+        .mizan-key.tier-hundreds { border-color: var(--violet); }
+        .mizan-key.hinted { border-color: var(--cyan-bright); box-shadow: 0 0 14px var(--cyan-bright); background: rgba(34, 211, 238, 0.18); }
+        .mizan-key-char { font-family: "Noto Serif Ethiopic", serif; font-size: 18px; font-weight: 800; line-height: 1.1; }
+        .mizan-key-sub { font-size: 9px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+        .mizan-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(6, 9, 16, 0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; }
+        .mizan-overlay.open { display: flex; }
+        .mizan-modal { width: 100%; max-width: 620px; max-height: 88vh; overflow-y: auto; background: var(--dock-bg); border: 1.5px solid var(--cyan); border-radius: 20px; padding: 20px; color: var(--text-main); display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75); }
+        .modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+        .study-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 8px; }
+        .study-card { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); font-size: 12px; font-weight: 700; }
+
+        .setting-card { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+        html[data-theme="birana"] .setting-card { background: rgba(28, 20, 13, 0.04); }
+        .setting-row { display: flex; flex-direction: column; gap: 6px; }
+        .setting-row label, .setting-label { font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+        .setting-row select, .setting-row input[type="text"] { min-height: 38px; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-panel); color: var(--text-main); padding: 6px 10px; font-weight: 700; user-select: text; }
+        .setting-note { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+        .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+        .seg-group { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; background: rgba(0, 0, 0, 0.18); padding: 4px; border-radius: 12px; border: 1px solid var(--border-subtle); }
+        html[data-theme="birana"] .seg-group { background: rgba(28, 20, 13, 0.08); }
+        .seg-btn { min-height: 34px; padding: 5px 8px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 800; cursor: pointer; transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease; }
+        .seg-btn:hover { color: var(--text-main); }
+        .seg-btn-icon { font-size: 20px; line-height: 1; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+        .seg-btn.active { background: var(--cyan); color: var(--check-text); box-shadow: 0 2px 10px rgba(34, 211, 238, 0.25); }
+        .seg-btn.pan-active { background: #10b981; color: #052e16; border-color: #34d399; box-shadow: 0 2px 12px rgba(16, 185, 129, 0.35); }
+        #opt-player-name, #level3-name-input { font-family: 'Cinzel', 'Noto Serif Ethiopic', serif; text-align: center; letter-spacing: 0.08em; font-size: 16px; font-weight: 800; color: var(--amber-light); }
+        .poster-preview { width: auto; max-width: 100%; max-height: 48vh; margin: 0 auto; border-radius: 14px; border: 1.5px solid var(--amber); display: block; object-fit: contain; }
+
+        /* Dedicated Audio Modal */
+        .ethio-audio-modal {
+            max-width: 540px;
+            background:
+                linear-gradient(180deg, rgba(16, 10, 31, 0.90) 0%, rgba(11, 7, 22, 0.97) 100%),
+                var(--audio-bg-image, none);
+            background-size: cover;
+            background-position: center;
+            border: 1.5px solid rgba(168, 85, 247, 0.72);
+            color: #f5f3ff;
+        }
+        .ethio-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(192, 132, 252, 0.28); }
+        .ethio-title { font-family: 'Cinzel', serif; font-size: 17px; font-weight: 800; color: #f3e8ff; }
+        .ethio-sub { font-size: 11px; color: #c4b5fd; }
+        .ethio-inst-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .ethio-inst-card {
+            position: relative; border-radius: 14px; overflow: hidden;
+            border: 1.5px solid rgba(192, 132, 252, 0.28); background: #19102e;
+            cursor: pointer; text-align: left;
+            transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .ethio-inst-card:hover { transform: translateY(-2px); border-color: rgba(216, 180, 254, 0.72); box-shadow: 0 8px 20px rgba(126, 34, 206, 0.28); }
+        .ethio-inst-card.active { border-color: #a855f7; box-shadow: 0 0 18px rgba(168, 85, 247, 0.45); transform: translateY(-1px); }
+        .ethio-inst-art-wrap { width: 100%; height: 74px; background: linear-gradient(135deg, #2e1065, #1e1b4b); display: flex; align-items: center; justify-content: center; font-size: 28px; color: #e9d5ff; overflow: hidden; }
+        .ethio-inst-art { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .ethio-inst-body { padding: 7px 8px; }
+        .ethio-inst-name { font-size: 12px; font-weight: 800; color: #faf5ff; }
+        .ethio-inst-tag { font-size: 10px; color: #c4b5fd; }
+
+        .ethio-tracks-panel { background: rgba(18, 11, 36, 0.88); border: 1px solid rgba(192, 132, 252, 0.3); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+        .ethio-tracks-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .ethio-select { flex: 1; min-width: 170px; min-height: 36px; border-radius: 10px; border: 1px solid rgba(192, 132, 252, 0.45); background: #1b1233; color: #f5f3ff; padding: 6px 10px; font-size: 12px; font-weight: 700; }
+        .ethio-track-list { display: flex; flex-direction: column; gap: 6px; max-height: 195px; overflow-y: auto; }
+        .ethio-track-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: rgba(34, 21, 66, 0.82); border: 1px solid rgba(192, 132, 252, 0.22); transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+        .ethio-track-item:hover { transform: translateY(-1px); background: rgba(59, 28, 108, 0.92); border-color: rgba(216, 180, 254, 0.65); }
+        .ethio-track-item:hover .ethio-track-title { color: #fde68a; }
+        .ethio-track-item.active { border-color: rgba(74, 222, 128, 0.82); background: linear-gradient(90deg, rgba(20, 83, 45, 0.62) 0%, rgba(22, 101, 52, 0.35) 100%); box-shadow: 0 0 16px rgba(34, 197, 94, 0.24); }
+        .ethio-track-item.active .ethio-track-title { color: #bbf7d0; }
+        .ethio-track-item.active .ethio-track-meta { color: #86efac; }
+        .ethio-play-mini { width: 32px; height: 32px; border-radius: 999px; border: none; background: #7e22ce; color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.14s ease, background 0.16s ease; }
+        .ethio-play-mini:hover { transform: scale(1.06); background: #9333ea; }
+        .ethio-track-item.active .ethio-play-mini { background: #16a34a; color: #f0fdf4; }
+        .ethio-track-title { font-size: 12px; font-weight: 800; color: #faf5ff; transition: color 0.16s ease; }
+        .ethio-track-meta { font-size: 10px; color: #c4b5fd; transition: color 0.16s ease; }
+        .ethio-track-meta.error { color: #fca5a5; }
+        .ethio-add-btn { width: 32px; height: 32px; border-radius: 999px; border: 1px solid rgba(192, 132, 252, 0.55); background: rgba(126, 34, 206, 0.35); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease; }
+        .ethio-add-btn:hover { transform: scale(1.06); border-color: #e9d5ff; }
+        .ethio-add-btn.saved { background: #16a34a; border-color: #4ade80; color: #f0fdf4; }
+        .ethio-add-btn.active-mark { background: rgba(22, 163, 74, 0.28); border-color: #4ade80; color: #86efac; }
+        .ethio-add-btn.loading { border-color: transparent; border-top-color: #4ade80; border-right-color: #c084fc; background: transparent; color: transparent; animation: ethioSpin 0.72s linear infinite; }
+        @keyframes ethioSpin { to { transform: rotate(360deg); } }
+
+        .ethio-player-bar { background: rgba(24, 14, 48, 0.96); border: 1px solid rgba(168, 85, 247, 0.55); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }
+        .ethio-player-bar.is-active { background: linear-gradient(135deg, rgba(14, 46, 32, 0.96) 0%, rgba(16, 26, 40, 0.96) 100%); border-color: rgba(74, 222, 128, 0.85); box-shadow: 0 0 20px rgba(34, 197, 94, 0.2); }
+        .ethio-player-bar.is-active .ethio-track-title { color: #bbf7d0; }
+        .ethio-player-bar.is-active .ethio-track-meta { color: #86efac; }
+        .ethio-player-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .ethio-transport { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .ethio-ctl { min-height: 32px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(192, 132, 252, 0.45); background: rgba(59, 7, 100, 0.55); color: #f5f3ff; font-size: 11px; font-weight: 800; cursor: pointer; transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease; }
+        .ethio-ctl:hover { transform: translateY(-1px); border-color: #e9d5ff; }
+        .ethio-ctl.primary { background: #7e22ce; border-color: #c084fc; min-width: 44px; }
+        .ethio-player-bar.is-active .ethio-ctl.primary { background: #16a34a; border-color: #4ade80; color: #f0fdf4; }
+        .ethio-ctl.active { background: #0e7490; border-color: #22d3ee; }
+        .ethio-scrub-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #ddd6fe; font-variant-numeric: tabular-nums; }
+        .ethio-scrub-row input[type="range"] { flex: 1; accent-color: #22c55e; cursor: pointer; }
+        .ethio-vol-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 11px; color: #ddd6fe; }
+        .ethio-vol-group { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 150px; }
+        .ethio-vol-group input[type="range"] { flex: 1; accent-color: #c084fc; cursor: pointer; }
+        .ethio-cache-note { font-size: 10px; color: #fde68a; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 8px; padding: 5px 8px; }
+        .ethio-cache-note[hidden] { display: none; }
+
+        .prompt-box { background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .prompt-box[hidden] { display: none; }
+        .prompt-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+        .geez-swim { position: relative; flex: 1; min-height: 84px; border-radius: 14px; border: 1px dashed var(--border-subtle); background: rgba(255, 255, 255, 0.02); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .geez-swim[hidden] { display: none; }
+        .swim-glyph { position: absolute; font-family: "Noto Serif Ethiopic", serif; font-weight: 800; opacity: 0.28; pointer-events: none; animation: swimDrift linear infinite; }
+        @keyframes swimDrift { 0% { transform: translateY(18px) translateX(-12px) rotate(-6deg); opacity: 0.14; } 50% { transform: translateY(-14px) translateX(14px) rotate(6deg); opacity: 0.42; } 100% { transform: translateY(18px) translateX(-12px) rotate(-6deg); opacity: 0.14; } }
+
+        @media (max-width: 680px) {
+            body { padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+            .app-shell { gap: 6px; height: calc(100dvh - 12px - env(safe-area-inset-bottom)); grid-template-rows: minmax(0, 56%) minmax(0, 1fr); }
+            .board-inner { padding: 8px 10px; gap: 5px; }
+            .top-header { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+            .game-title { grid-column: 1 / -1; order: -1; font-size: clamp(13px, 4vw, 17px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .header-group { display: contents; }
+            .nav-pill { min-height: 28px; padding: 3px 4px; font-size: 9.5px; justify-content: center; gap: 3px; border-radius: 8px; white-space: nowrap; }
+            .nav-label-hide-xs { display: inline; }
+            .hud-bar { padding: 4px 6px; }
+            .hud-item { font-size: 11px; gap: 3px; }
+            .timer-refresh-btn { width: 20px; height: 20px; font-size: 10px; }
+            .arena-box { padding: 5px 8px 6px; }
+            .scale-svg { max-height: 175px; }
+            .status-banner { min-height: 20px; padding: 2px 6px; font-size: 10px; }
+            .input-dock { padding: 8px 10px; gap: 6px; }
+            .dock-controls { grid-template-columns: 1fr auto; gap: 6px; }
+            .native-input { min-height: 36px; padding: 6px 10px; font-size: 14px; }
+            .btn-check { min-height: 36px; padding: 4px 12px; font-size: 11px; }
+            .action-bar { display: grid; grid-template-columns: 1.25fr 0.85fr 0.85fr 1fr 0.85fr; gap: 4px; }
+            .action-group { display: contents; }
+            .action-bar .action-btn { min-height: 32px; padding: 4px 4px; font-size: 11px; justify-content: center; gap: 3px; border-radius: 10px; white-space: nowrap; }
+            .filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+            .filter-btn { padding: 4px 2px; font-size: 10px; text-align: center; white-space: nowrap; }
+            .kbd-grid { grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 5px; }
+            .mizan-key { padding: 5px 2px; }
+            .mizan-key-char { font-size: 16px; }
+            .ethio-inst-row { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+            .ethio-inst-art-wrap { height: 54px; }
+        }
+        @media (max-width: 420px) {
+            .nav-label-hide-xs { display: none; }
+            .nav-pill { font-size: 14px; min-height: 30px; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, .birana-mote, .swim-glyph, .start-cta-btn { transition: none !important; animation: none !important; } }
+    </style>
+</head>
+<body>
+
+<div class="birana-motes" aria-hidden="true">
+    <div class="birana-mote" style="width:12px;height:12px;left:12%;top:22%;animation-delay:0s;"></div>
+    <div class="birana-mote" style="width:18px;height:18px;left:84%;top:35%;animation-delay:2.5s;"></div>
+    <div class="birana-mote" style="width:10px;height:10px;left:45%;top:72%;animation-delay:5s;"></div>
+    <div class="birana-mote" style="width:15px;height:15px;left:72%;top:78%;animation-delay:1.8s;"></div>
+</div>
+
+<!-- Paste your logo URL or file path into src="" below. If left empty, the ⚖ scale icon is shown. -->
+<img id="brand-logo-img" src="" alt="Mizan Logo" style="display:none;" crossorigin="anonymous">
+
+<div class="app-shell">
+    <section class="board-shell">
+        <div class="board-inner">
+            <header class="top-header">
+                <div class="header-group">
+                    <button id="study-btn" type="button" class="nav-pill nav-pill-amber" title="Study Chart" aria-label="Study Chart">📜<span class="nav-label-hide-xs"> STUDY</span></button>
+                </div>
+                <h1 class="game-title">MIZAN — GEMATRIA SCALE</h1>
+                <div class="header-group">
+                    <button id="audio-open-btn" type="button" class="nav-pill nav-pill-violet" title="Audio Library" aria-label="Audio Library">🎵<span class="nav-label-hide-xs"> AUDIO</span></button>
+                    <button id="poster-open-btn" type="button" class="nav-pill nav-pill-cyan" title="Result Poster" aria-label="Result Poster">🖼<span class="nav-label-hide-xs"> POSTER</span></button>
+                    <button id="settings-btn" type="button" class="nav-pill nav-pill-cyan" title="Settings" aria-label="Settings">⚙<span class="nav-label-hide-xs"> SETTINGS</span></button>
+                </div>
+            </header>
+
+            <div class="level-divider">
+                <span id="level-badge" class="level-badge">LEVEL 1 • PRACTICE</span>
+            </div>
+
+            <section class="hud-bar">
+                <div class="hud-item hud-time" title="Start / Restart round">
+                    <span>⏱</span>
+                    <strong id="hud-time">60s</strong>
+                    <button id="timer-refresh-btn" type="button" class="timer-refresh-btn always-show" title="Start Round" aria-label="Start Round">▶</button>
+                </div>
+                <div class="hud-item hud-score">SCORE <strong id="hud-score">0</strong></div>
+                <div class="hud-item hud-streak">STREAK <strong id="hud-streak">0</strong></div>
+                <div class="hud-item hud-best">☆ BEST <strong id="hud-best">0</strong></div>
+            </section>
+
+            <main class="arena-box">
+                <div class="arena-top-row">
+                    <span id="mode-chip" class="mode-chip">Standard 1–800</span>
+                    <span id="tier-chip" class="tier-chip">Units & Tens • Totals On</span>
+                </div>
+
+                <div class="scale-stage">
+                    <svg viewBox="0 0 760 275" class="scale-svg">
+                        <defs>
+                            <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#f59e0b"/>
+                                <stop offset="45%" stop-color="#22d3ee"/>
+                                <stop offset="100%" stop-color="#a855f7"/>
+                            </linearGradient>
+                            <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#fbbf24"/>
+                                <stop offset="50%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#38bdf8"/>
+                            </linearGradient>
+                            <linearGradient id="leftPanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(245, 158, 11, 0.1)"/>
+                                <stop offset="100%" stop-color="rgba(245, 158, 11, 0.36)"/>
+                            </linearGradient>
+                            <linearGradient id="rightPanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(34, 211, 238, 0.1)"/>
+                                <stop offset="100%" stop-color="rgba(34, 211, 238, 0.34)"/>
+                            </linearGradient>
+                            <linearGradient id="gemGoldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#d97706"/>
+                                <stop offset="100%" stop-color="#78350f"/>
+                            </linearGradient>
+                            <linearGradient id="gemVioletFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#7e22ce"/>
+                                <stop offset="100%" stop-color="#3b0764"/>
+                            </linearGradient>
+                            <linearGradient id="gemCyanFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0284c7"/>
+                                <stop offset="100%" stop-color="#082f49"/>
+                            </linearGradient>
+                            <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="3" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <path d="M292 252 L468 252 L454 238 L306 238 Z" fill="var(--scale-pillar-bg)" stroke="url(#pillarGrad)" stroke-width="2.2" filter="url(#neonGlow)"/>
+                        <path d="M324 238 L436 238 L416 222 L344 222 Z" fill="var(--scale-pillar-bg)" stroke="url(#pillarGrad)" stroke-width="2"/>
+                        <rect x="371" y="64" width="18" height="158" rx="4" fill="var(--scale-pillar-bg)" stroke="url(#pillarGrad)" stroke-width="2.4" filter="url(#neonGlow)"/>
+                        <line x1="380" y1="72" x2="380" y2="216" stroke="#fde68a" stroke-width="1.2" opacity="0.7"/>
+                        <polygon points="380,24 392,46 380,62 368,46" fill="var(--scale-pillar-bg)" stroke="#fbbf24" stroke-width="2.2" filter="url(#neonGlow)"/>
+
+                        <g id="scale-beam-group">
+                            <rect x="170" y="83" width="420" height="10" rx="5" fill="var(--scale-pillar-bg)" stroke="url(#beamGrad)" stroke-width="2.4" filter="url(#neonGlow)"/>
+                            <circle cx="170" cy="88" r="6" fill="var(--scale-pillar-bg)" stroke="#fbbf24" stroke-width="2.2"/>
+                            <circle cx="590" cy="88" r="6" fill="var(--scale-pillar-bg)" stroke="#38bdf8" stroke-width="2.2"/>
+
+                            <g id="left-pan-assembly">
+                                <line x1="170" y1="94" x2="96" y2="184" stroke="#fbbf24" stroke-width="2"/>
+                                <line x1="170" y1="94" x2="244" y2="184" stroke="#fbbf24" stroke-width="2"/>
+                                <line x1="170" y1="94" x2="170" y2="184" stroke="#fbbf24" stroke-width="1.4" opacity="0.65"/>
+                                <g id="left-pan-tokens"></g>
+                                <ellipse cx="170" cy="184" rx="76" ry="11" fill="rgba(245, 158, 11, 0.14)" stroke="#fbbf24" stroke-width="2"/>
+                                <path d="M94 184 Q170 222 246 184 Z" fill="url(#leftPanGrad)" stroke="#fbbf24" stroke-width="2.2"/>
+                                <text id="left-pan-label" x="170" y="202" text-anchor="middle" fill="var(--scale-pan-text-left)" font-size="11" font-weight="800" letter-spacing="0.06em">LEFT</text>
+                                <g id="left-total-box">
+                                    <rect x="112" y="216" width="116" height="23" rx="7" fill="var(--scale-total-bg)" stroke="rgba(245, 158, 11, 0.55)" stroke-width="1.2"/>
+                                    <text id="left-total-svg" x="170" y="232" text-anchor="middle" fill="var(--amber-light)" font-size="11" font-weight="800">Total: 0</text>
+                                </g>
+                            </g>
+
+                            <g id="right-pan-assembly">
+                                <line x1="590" y1="94" x2="516" y2="184" stroke="#38bdf8" stroke-width="2"/>
+                                <line x1="590" y1="94" x2="664" y2="184" stroke="#38bdf8" stroke-width="2"/>
+                                <line x1="590" y1="94" x2="590" y2="184" stroke="#38bdf8" stroke-width="1.4" opacity="0.65"/>
+                                <g id="right-pan-tokens"></g>
+                                <ellipse cx="590" cy="184" rx="76" ry="11" fill="rgba(34, 211, 238, 0.14)" stroke="#38bdf8" stroke-width="2"/>
+                                <path d="M514 184 Q590 222 666 184 Z" fill="url(#rightPanGrad)" stroke="#38bdf8" stroke-width="2.2"/>
+                                <text id="right-pan-label" x="590" y="202" text-anchor="middle" fill="var(--scale-pan-text-right)" font-size="11" font-weight="800" letter-spacing="0.06em">RIGHT</text>
+                                <g id="right-total-box">
+                                    <rect x="532" y="216" width="116" height="23" rx="7" fill="var(--scale-total-bg)" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1.2"/>
+                                    <text id="right-total-svg" x="590" y="232" text-anchor="middle" fill="var(--cyan)" font-size="11" font-weight="800">Total: 0</text>
+                                </g>
+                            </g>
+                        </g>
+
+                        <circle id="pivot-ring" cx="380" cy="88" r="13" fill="var(--scale-pillar-bg)" stroke="#fbbf24" stroke-width="2.5" filter="url(#neonGlow)"/>
+                        <circle id="pivot-core" cx="380" cy="88" r="5" fill="#38bdf8"/>
+                    </svg>
+
+                    <div id="arena-start-overlay" class="arena-start-overlay">
+                        <button id="arena-start-btn" type="button" class="start-cta-btn">▶ START</button>
+                        <div id="arena-start-sub" class="start-sub">60s round • Press Start or Enter when ready</div>
+                    </div>
+                </div>
+
+                <div id="status-banner" class="status-banner" aria-live="polite">Ready</div>
+            </main>
+        </div>
+    </section>
+
+    <section class="input-dock">
+        <div class="dock-controls">
+            <input id="amharic-input" class="native-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type Amharic or keys...">
+            <button id="submit-btn" type="button" class="action-btn btn-check" title="Shortcut: Enter">⚖ CHECK</button>
+        </div>
+
+        <div class="action-bar">
+            <div class="action-group">
+                <button id="hint-btn" type="button" class="action-btn btn-hint">💡 HINT 2</button>
+                <button id="undo-btn" type="button" class="action-btn btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo">↩</button>
+                <button id="redo-btn" type="button" class="action-btn btn-undo" title="Redo (Ctrl+Y)" aria-label="Redo">↪</button>
+                <button id="clear-btn" type="button" class="action-btn btn-clear" title="Clear pan">✕ CLEAR</button>
+            </div>
+            <button id="keyboard-btn" type="button" class="action-btn btn-keyboard" title="Toggle Ge'ez Keyboard" aria-label="Toggle Keyboard">⌨️</button>
+        </div>
+
+        <div id="kbd-section" class="kbd-section">
+            <div class="filter-row">
+                <button type="button" class="filter-btn active" data-tier="all">ALL (26)</button>
+                <button type="button" class="filter-btn" data-tier="units">UNITS 1–9</button>
+                <button type="button" class="filter-btn" data-tier="tens">TENS 10–90</button>
+                <button type="button" class="filter-btn" data-tier="hundreds">100–800</button>
+            </div>
+            <div id="kbd-grid" class="kbd-grid"></div>
+        </div>
+
+        <div id="geez-swim" class="geez-swim" hidden aria-hidden="true"></div>
+    </section>
+</div>
+
+<!-- STUDY CHART MODAL -->
+<div id="study-overlay" class="mizan-overlay">
+    <div class="mizan-modal">
+        <div class="modal-head">
+            <h2 style="font-family:Cinzel,serif;font-size:17px;color:var(--amber-light);">📜 ABUGIDA STUDY CHART</h2>
+            <button id="study-close" type="button" class="action-btn btn-clear" aria-label="Close Study Chart">✕</button>
+        </div>
+        <div id="study-list" class="study-grid"></div>
+    </div>
+</div>
+
+<!-- DEDICATED AUDIO MODAL -->
+<div id="audio-overlay" class="mizan-overlay">
+    <div id="ethio-audio-modal" class="mizan-modal ethio-audio-modal">
+        <div class="ethio-head">
+            <div>
+                <h2 class="ethio-title">🎵 Ethiopian Instruments</h2>
+                <p class="ethio-sub">Play custom tracks or save to browser library</p>
+            </div>
+            <button id="audio-close" type="button" class="action-btn btn-clear" aria-label="Close Audio">✕</button>
+        </div>
+
+        <div id="ethio-inst-row" class="ethio-inst-row"></div>
+
+        <div class="ethio-tracks-panel">
+            <div class="ethio-tracks-top">
+                <select id="ethio-track-select" class="ethio-select" aria-label="Choose instrument track"></select>
+                <button id="ethio-clear-lib-btn" type="button" class="ethio-ctl">Clear Library</button>
+            </div>
+            <div id="ethio-cache-note" class="ethio-cache-note" hidden>Direct play mode — offline library caching requires HTTPS or localhost.</div>
+
+            <div id="ethio-clear-confirm-box" class="prompt-box" hidden>
+                <div style="font-size:12px;font-weight:800;color:#fde68a;">Remove all saved audio tracks &amp; offline cache?</div>
+                <div class="setting-note">Your game level, score, and streak will NOT be reset.</div>
+                <div class="prompt-actions">
+                    <button id="ethio-clear-cancel" type="button" class="ethio-ctl">Cancel</button>
+                    <button id="ethio-clear-confirm" type="button" class="action-btn btn-clear">Confirm Clear</button>
+                </div>
+            </div>
+
+            <div id="ethio-track-list" class="ethio-track-list"></div>
+        </div>
+
+        <div id="ethio-player-bar" class="ethio-player-bar">
+            <div class="ethio-player-top">
+                <div>
+                    <div id="ethio-now-title" class="ethio-track-title">No track selected</div>
+                    <div id="ethio-now-sub" class="ethio-track-meta">Select a track above</div>
+                </div>
+                <div class="ethio-transport">
+                    <button id="ethio-back-btn" type="button" class="ethio-ctl" title="Back 5s">-5s</button>
+                    <button id="ethio-play-btn" type="button" class="ethio-ctl primary" title="Play / Pause" aria-label="Play or Pause">▶</button>
+                    <button id="ethio-fwd-btn" type="button" class="ethio-ctl" title="Forward 5s">+5s</button>
+                    <button id="ethio-loop-btn" type="button" class="ethio-ctl active" title="Loop">↻</button>
+                </div>
+            </div>
+            <div class="ethio-scrub-row">
+                <span id="ethio-cur-time">0:00</span>
+                <input id="ethio-scrub" type="range" min="0" max="100" step="0.1" value="0" aria-label="Scrub track">
+                <span id="ethio-dur-time">0:00</span>
+            </div>
+            <div class="ethio-vol-row">
+                <div class="ethio-vol-group">
+                    <span>🔊</span>
+                    <input id="ethio-volume" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Audio Volume">
+                </div>
+                <button id="ethio-sfx-btn" type="button" class="ethio-ctl active" title="Toggle Sound Effects">SFX: ON</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div id="settings-overlay" class="mizan-overlay">
+    <div class="mizan-modal" style="max-width:460px;">
+        <div class="modal-head">
+            <h2 style="font-family:Cinzel,serif;font-size:17px;color:var(--cyan);">⚙️ SETTINGS</h2>
+            <button id="settings-close" type="button" class="action-btn btn-clear" aria-label="Close Settings">✕</button>
+        </div>
+
+        <div class="setting-card">
+            <div class="setting-row">
+                <label for="opt-player-name">SCHOLAR NAME</label>
+                <input id="opt-player-name" type="text" minlength="2" maxlength="14" placeholder="Enter your name">
+            </div>
+        </div>
+
+        <div class="setting-card">
+            <div class="setting-row">
+                <label>THEME</label>
+                <div class="seg-group" id="theme-seg">
+                    <button type="button" class="seg-btn" data-theme-val="dark">☾ Dark</button>
+                    <button type="button" class="seg-btn" data-theme-val="birana">☀ Birana</button>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <label>GEMATRIA SCALE</label>
+                <div class="seg-group" id="gematria-seg">
+                    <button type="button" class="seg-btn" data-gematria-val="1-800">Standard (800)</button>
+                    <button type="button" class="seg-btn" data-gematria-val="1-26">Common (26)</button>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <label>MODE</label>
+                <div class="seg-group" id="mode-seg">
+                    <button type="button" class="seg-btn" data-mode-val="practice">Practice</button>
+                    <button type="button" class="seg-btn" data-mode-val="daily">Daily Seed</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="setting-card">
+            <div class="setting-row">
+                <label>ANCHOR PAN</label>
+                <div class="seg-group" id="anchor-seg">
+                    <button type="button" class="seg-btn" data-anchor-val="left">Left Pan</button>
+                    <button type="button" class="seg-btn" data-anchor-val="right">Right Pan</button>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <label>LAYOUT</label>
+                <div class="seg-group" id="device-seg">
+                    <button type="button" class="seg-btn" data-device-val="auto">Auto</button>
+                    <button type="button" class="seg-btn seg-btn-icon" data-device-val="pc" title="PC Layout" aria-label="PC Layout">💻</button>
+                    <button type="button" class="seg-btn seg-btn-icon" data-device-val="mobile" title="Mobile Layout" aria-label="Mobile Layout">📱</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="setting-card">
+            <div class="toggle-row">
+                <span class="setting-label">SAVE PROGRESS (LEVEL &amp; STREAK)</span>
+                <button id="toggle-save-progress" type="button" class="action-btn btn-check">OFF</button>
+            </div>
+            <p class="setting-note">Keeps your level (up to 99), score, and streak locally in this browser.</p>
+            <div style="display:flex;justify-content:flex-end;">
+                <button id="reset-progress-btn" type="button" class="action-btn btn-clear">RESET USER DATA</button>
+            </div>
+            <div id="reset-user-confirm-box" class="prompt-box" hidden>
+                <div style="font-size:12px;font-weight:800;color:var(--coral);">Reset Level, Score, and Streak?</div>
+                <div class="setting-note">Your saved Audio Library and active track stay intact.</div>
+                <div class="prompt-actions">
+                    <button id="reset-user-cancel" type="button" class="action-btn">Cancel</button>
+                    <button id="reset-user-confirm" type="button" class="action-btn btn-clear">Confirm Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- POSTER & GAMEOVER MODAL -->
+<div id="poster-overlay" class="mizan-overlay">
+    <div class="mizan-modal" style="text-align:center;">
+        <div class="modal-head">
+            <h2 id="poster-title" style="font-family:Cinzel,serif;font-size:18px;color:var(--amber-light);">🖼 RESULT POSTER</h2>
+            <button id="poster-close" type="button" class="action-btn btn-clear" aria-label="Close Poster">✕</button>
+        </div>
+
+        <div id="save-consent-box" class="prompt-box" hidden>
+            <div style="font-size:12px;font-weight:800;color:var(--amber-light);">Save your level &amp; streak in this browser?</div>
+            <div class="setting-note">Resume where you left off on reload. Local browser storage only.</div>
+            <div class="prompt-actions">
+                <button id="consent-skip-btn" type="button" class="action-btn">Skip</button>
+                <button id="consent-save-btn" type="button" class="action-btn btn-check">Save Progress</button>
+            </div>
+        </div>
+
+        <div id="level3-name-box" class="prompt-box" hidden>
+            <div style="font-size:12px;font-weight:800;color:var(--cyan);">Level 3+ reached — set your scholar name</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="level3-name-input" class="native-input" type="text" minlength="2" maxlength="14" placeholder="Enter your name" style="flex:1;min-width:160px;">
+                <button id="level3-name-skip" type="button" class="action-btn">Skip</button>
+                <button id="level3-name-save" type="button" class="action-btn btn-check">Apply</button>
+            </div>
+        </div>
+
+        <p id="poster-summary" style="font-size:12px;color:var(--text-muted);"></p>
+        <canvas id="poster-canvas" class="poster-preview" width="720" height="460"></canvas>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <button id="download-poster-btn" type="button" class="action-btn btn-check btn-icon-only" title="Download PNG" aria-label="Download Poster PNG">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                </svg>
+            </button>
+            <button id="copy-summary-btn" type="button" class="action-btn btn-keyboard btn-icon-only" title="Copy Summary" aria-label="Copy Summary">
+                <svg id="copy-icon-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+            </button>
+            <button id="play-again-btn" type="button" class="action-btn btn-hint btn-icon-only" title="Play Again (Enter)" aria-label="Play Again">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+                </svg>
+            </button>
+            <button id="restart-lv1-btn" type="button" class="action-btn btn-clear" title="Restart from Level 1" hidden>↺ Lv 1</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(() => {
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const STORAGE_KEY = "mizan_gematria_final_v1";
+    const AUDIO_CACHE_NAME = "mizan-audio-vault-v1";
+    const MAX_LEVEL = 99;
+    const MAX_PLAYER_LETTERS = 8;
+
+    /* =========================================================================
+       DEVELOPER CONFIG — EASY TO EDIT
+       - GAME_LINK: Static shareable link printed on the result poster.
+       - AUDIO_BACKGROUND_IMAGE: Optional background URL for the Audio modal.
+       - AUDIO_CATALOG: Pure custom audio files (NO oscillators / NO frequencies).
+       ========================================================================= */
+    const GAME_LINK = "https://mizan.example.com";
+    const AUDIO_BACKGROUND_IMAGE = ""; // e.g. "assets/images/ethio-audio-bg.jpg"
+
+    const AUDIO_CATALOG = {
+        instruments: {
+            begena: {
+                label: "Begena",
+                tagline: "Traditional String",
+                icon: "🪕",
+                image: "assets/images/begena_yeneta.jpg",
+                tracks: [
+                    { id: "begena_01", title: "Begena Melody 01", meta: "Traditional Performance", src: "audio/begena_audio_pawli.MP3" },
+                    { id: "begena_02", title: "Begena Melody 02", meta: "Deep Bass Resonance",     src: "audio/begena_audio_pawli copy.MP3" }
+                ]
+            },
+            krar: {
+                label: "Krar",
+                tagline: "Melodic Lyre",
+                icon: "🎶",
+                image: "assets/images/krar.jpg",
+                tracks: [
+                    { id: "krar_01", title: "Krar Melody 01", meta: "Bright Lyre", src: "audio/kirar.mp3" }
+                ]
+            },
+            washint: {
+                label: "Washint",
+                tagline: "Bamboo Flute",
+                icon: "🪈",
+                image: "assets/images/washint.png",
+                tracks: [
+                    { id: "washint_01", title: "Washint Melody 01", meta: "Soft Breath", src: "assets/audio/washint-soft.m4a" }
+                ]
+            }
+        },
+        sfx: {
+            click:   { src: "assets/audio/ui-click.m4a" },
+            cancel:  { src: "assets/audio/ui-cancel.m4a" },
+            embilta: { src: "assets/audio/embilta-match.m4a" }
+        }
+    };
+
+    const ABUGIDA = [
+        { char: "አ", base: 1,   tier: "units",    keys: ["a", "A"] },
+        { char: "በ", base: 2,   tier: "units",    keys: ["b", "B"] },
+        { char: "ገ", base: 3,   tier: "units",    keys: ["g", "G"] },
+        { char: "ደ", base: 4,   tier: "units",    keys: ["d", "D"] },
+        { char: "ሀ", base: 5,   tier: "units",    keys: ["h"] },
+        { char: "ወ", base: 6,   tier: "units",    keys: ["w"] },
+        { char: "ዘ", base: 7,   tier: "units",    keys: ["z"] },
+        { char: "ሐ", base: 8,   tier: "units",    keys: ["H"] },
+        { char: "ጠ", base: 9,   tier: "units",    keys: ["T"] },
+        { char: "የ", base: 10,  tier: "tens",     keys: ["y", "Y"] },
+        { char: "ከ", base: 20,  tier: "tens",     keys: ["k", "K"] },
+        { char: "ለ", base: 30,  tier: "tens",     keys: ["l", "L"] },
+        { char: "መ", base: 40,  tier: "tens",     keys: ["m", "M"] },
+        { char: "ነ", base: 50,  tier: "tens",     keys: ["n", "N"] },
+        { char: "ሰ", base: 60,  tier: "tens",     keys: ["s"] },
+        { char: "ዐ", base: 70,  tier: "tens",     keys: ["aa", "AA", "'"] },
+        { char: "ፈ", base: 80,  tier: "tens",     keys: ["f", "F"] },
+        { char: "ጸ", base: 90,  tier: "tens",     keys: ["S"] },
+        { char: "ቀ", base: 100, tier: "hundreds", keys: ["q", "Q"] },
+        { char: "ረ", base: 200, tier: "hundreds", keys: ["r", "R"] },
+        { char: "ሠ", base: 300, tier: "hundreds", keys: ["W", "ss"] },
+        { char: "ተ", base: 400, tier: "hundreds", keys: ["t"] },
+        { char: "ኀ", base: 500, tier: "hundreds", keys: ["HH", "xh"] },
+        { char: "ፀ", base: 600, tier: "hundreds", keys: ["SS", "ts"] },
+        { char: "ጰ", base: 700, tier: "hundreds", keys: ["P"] },
+        { char: "ፐ", base: 800, tier: "hundreds", keys: ["PP", "pe"] }
+    ];
+
+    const TRANSLIT_ENTRIES = ABUGIDA.flatMap(x => x.keys.map(k => ({ char: x.char, k })));
+    const DIRECT_CHAR_SET = new Set(ABUGIDA.map(x => x.char));
+
+    const canCacheOffline = () => Boolean(
+        "caches" in window &&
+        window.isSecureContext &&
+        /^https?:$/i.test(window.location.protocol)
+    );
+
+    const computeLevel = (solved) => Math.min(MAX_LEVEL, Math.floor(Math.max(0, Number(solved) || 0) / 3) + 1);
+
+    // Progressive Level 1–99 difficulty curve
+    function getLevelConfig(level) {
+        const lv = Math.min(MAX_LEVEL, Math.max(1, level));
+        if (lv <= 2) {
+            return { anchorCount: 2, poolMaxBase: 90,  hideTotals: false, hints: ["hint-2", "hint-1"], timeBonus: 4, label: "Units & Tens • Totals On" };
+        }
+        if (lv <= 5) {
+            return { anchorCount: 2, poolMaxBase: 800, hideTotals: true,  hints: ["hint-2", "hint-1"], timeBonus: 4, label: "Blind • Full Scale" };
+        }
+        if (lv <= 14) {
+            return { anchorCount: 3, poolMaxBase: 800, hideTotals: true,  hints: ["hint-2", "hint-1"], timeBonus: 4, label: "3 Letters • Blind" };
+        }
+        if (lv <= 39) {
+            return { anchorCount: lv >= 25 ? 4 : 3, poolMaxBase: 800, hideTotals: true, hints: ["hint-2", "hint-1"], timeBonus: 3, label: lv >= 25 ? "4 Letters • +3s" : "3 Letters • +3s" };
+        }
+        return {
+            anchorCount: 4, poolMaxBase: 800, hideTotals: true, hints: ["hint-1"], timeBonus: 3,
+            label: lv === MAX_LEVEL ? "Master 99 • 1 Hint" : "4 Letters • 1 Hint"
+        };
+    }
+
+    function flattenCatalogTracks() {
+        const out = [];
+        Object.entries(AUDIO_CATALOG.instruments).forEach(([instKey, inst]) => {
+            (inst.tracks || []).forEach(tr => {
+                out.push({ ...tr, instKey, instLabel: inst.label, instImage: inst.image });
+            });
+        });
+        return out;
+    }
+
+    class CustomAudioVault {
+        constructor(catalog) {
+            this.catalog = catalog;
+            this.el = document.createElement("audio");
+            this.el.preload = "metadata";
+            this.el.loop = true;
+            this.el.volume = 0.7;
+            this.el.controlsList = "nodownload";
+            this.el.disableRemotePlayback = true;
+            this.playing = false;
+            this.sfxEnabled = true;
+            this.activeTrackId = null;
+            this.activeBlobUrl = null;
+            this.lastError = "";
+            this.onTime = null;
+            this.onState = null;
+
+            this.el.addEventListener("timeupdate", () => this.onTime?.(this.el.currentTime || 0, this.el.duration || 0));
+            this.el.addEventListener("loadedmetadata", () => this.onTime?.(this.el.currentTime || 0, this.el.duration || 0));
+            this.el.addEventListener("canplay", () => { this.lastError = ""; this.onState?.(this.playing); });
+            this.el.addEventListener("play", () => { this.playing = true; this.lastError = ""; this.onState?.(true); });
+            this.el.addEventListener("pause", () => { this.playing = false; this.onState?.(false); });
+            this.el.addEventListener("error", () => {
+                const code = this.el.error?.code;
+                this.playing = false;
+                this.lastError = code === 4
+                    ? "Format/file unsupported or missing"
+                    : "Audio failed to load (check path/CORS)";
+                this.onState?.(false);
+            });
+        }
+
+        findTrack(trackId) {
+            return flattenCatalogTracks().find(t => t.id === trackId) || null;
+        }
+
+        setVolume(val) {
+            const v = Math.max(0, Math.min(1, Number(val)));
+            if (Number.isFinite(v)) this.el.volume = v;
+        }
+
+        setSfxEnabled(enabled) {
+            this.sfxEnabled = Boolean(enabled);
+        }
+
+        async cacheForOffline(src) {
+            if (!canCacheOffline() || !src) return false;
+            try {
+                const cache = await caches.open(AUDIO_CACHE_NAME);
+                const res = await fetch(src, { cache: "no-store" });
+                if (!res.ok) return false;
+                await cache.put(src, res);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        async evictOffline(src) {
+            if (!canCacheOffline() || !src) return;
+            try {
+                const cache = await caches.open(AUDIO_CACHE_NAME);
+                await cache.delete(src);
+            } catch (_) {}
+        }
+
+        revokeBlob() {
+            if (this.activeBlobUrl) {
+                URL.revokeObjectURL(this.activeBlobUrl);
+                this.activeBlobUrl = null;
+            }
+        }
+
+        async loadTrack(trackId, autoPlay = false) {
+            const tr = this.findTrack(trackId);
+            if (!tr?.src) return;
+            this.activeTrackId = tr.id;
+            this.lastError = "";
+
+            let nextSrc = tr.src;
+            if (canCacheOffline()) {
+                try {
+                    const cached = await caches.match(tr.src);
+                    if (cached && cached.ok) {
+                        const blob = await cached.blob();
+                        this.revokeBlob();
+                        this.activeBlobUrl = URL.createObjectURL(blob);
+                        nextSrc = this.activeBlobUrl;
+                    }
+                } catch (_) {}
+            }
+
+            let targetUrl = nextSrc;
+            try { targetUrl = new URL(nextSrc, window.location.href).href; } catch (_) {}
+            if (this.el.src !== targetUrl) {
+                this.el.pause();
+                this.el.src = nextSrc;
+                this.el.currentTime = 0;
+                this.el.load();
+            }
+            if (autoPlay) {
+                const p = this.el.play();
+                if (p && typeof p.catch === "function") {
+                    p.catch(() => {
+                        this.playing = false;
+                        if (!this.lastError) this.lastError = "Tap Play again to start audio";
+                        this.onState?.(false);
+                    });
+                }
+            }
+        }
+
+        togglePlay(trackId) {
+            if (trackId && trackId !== this.activeTrackId) {
+                this.loadTrack(trackId, true);
+                return true;
+            }
+            if (this.playing) { this.el.pause(); return false; }
+            if (!this.activeTrackId && trackId) {
+                this.loadTrack(trackId, true);
+                return true;
+            }
+            this.lastError = "";
+            const p = this.el.play();
+            if (p && typeof p.catch === "function") {
+                p.catch(() => {
+                    this.playing = false;
+                    if (!this.lastError) this.lastError = "Unable to play track (check file/browser)";
+                    this.onState?.(false);
+                });
+            }
+            return true;
+        }
+
+        seekBy(sec) {
+            const dur = this.el.duration;
+            if (!Number.isFinite(dur) || dur <= 0) return;
+            this.el.currentTime = Math.max(0, Math.min(dur, (this.el.currentTime || 0) + sec));
+        }
+
+        seekRatio(ratio) {
+            const dur = this.el.duration;
+            if (!Number.isFinite(dur) || dur <= 0) return;
+            this.el.currentTime = Math.max(0, Math.min(dur, ratio * dur));
+        }
+
+        setLoop(enabled) { this.el.loop = Boolean(enabled); }
+
+        playSfx(type) {
+            if (!this.sfxEnabled) return;
+            const cfg = this.catalog.sfx[type];
+            if (!cfg?.src) return;
+            try {
+                const a = new Audio(cfg.src);
+                a.volume = this.el.volume;
+                a.controlsList = "nodownload";
+                a.play().catch(() => {});
+            } catch (_) {}
+        }
+    }
+
+    const audio = new CustomAudioVault(AUDIO_CATALOG);
+
+    const state = {
+        theme: "dark",
+        deviceMode: "auto",
+        gematria: "1-800",
+        playMode: "practice",
+        anchorPan: "left",
+        playerName: "Scholar",
+        hasCustomName: false,
+        filter: "all",
+        saveProgress: false,
+        savePromptAnswered: false,
+        level3NamePrompted: false,
+        audioInst: "begena",
+        audioLibrary: [],
+        cachingTrackIds: [],
+        activeAudioTrackId: null,
+        audioLoop: true,
+        audioVolume: 0.7,
+        sfxEnabled: true,
+        anchorLetters: [],
+        playerLetters: [],
+        undoStack: [],
+        redoStack: [],
+        hintQueue: ["hint-2", "hint-1"],
+        hintedChar: null,
+        keyBuffer: "",
+        keyTimer: null,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        solved: 0,
+        sessionSolved: 0,
+        level: 1,
+        timeLeft: 60,
+        elapsedSec: 0,
+        phase: "idle", // "idle" | "playing" | "gameover"
+        active: false,
+        isBalancedVisual: false,
+        timerId: null,
+        dailyRngSeed: 1,
+        best: { "1-800": 0, "1-26": 0 }
+    };
+
+    const todayKey = () => new Date().toISOString().slice(0, 10);
+
+    function formatScholarName(raw) {
+        const clean = String(raw || "").replace(/[^A-Za-z\u1200-\u137F]/g, "").slice(0, 14);
+        if (!clean) return "";
+        return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+    }
+
+    function reconcileAudioCatalog() {
+        const all = flattenCatalogTracks();
+        const validIds = new Set(all.map(t => t.id));
+        state.audioLibrary = (state.audioLibrary || []).filter(id => validIds.has(id));
+        state.cachingTrackIds = [];
+        if (!AUDIO_CATALOG.instruments[state.audioInst]) {
+            state.audioInst = Object.keys(AUDIO_CATALOG.instruments)[0] || "begena";
+        }
+        if (!state.activeAudioTrackId || !validIds.has(state.activeAudioTrackId)) {
+            state.activeAudioTrackId = state.audioLibrary[0] || all[0]?.id || null;
+        }
+        audio.setLoop(state.audioLoop);
+        audio.setVolume(state.audioVolume);
+        audio.setSfxEnabled(state.sfxEnabled);
+        if (state.activeAudioTrackId) audio.loadTrack(state.activeAudioTrackId, false);
+    }
+
+    function initDailySeed() {
+        const str = todayKey();
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+        state.dailyRngSeed = (h >>> 0) || 1;
+    }
+
+    function nextRand() {
+        if (state.playMode !== "daily") return Math.random();
+        let t = state.dailyRngSeed += 0x6D2B79F5;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+
+    function getValueMap() {
+        const m = {};
+        ABUGIDA.forEach((item, idx) => { m[item.char] = { ...item, val: state.gematria === "1-26" ? idx + 1 : item.base }; });
+        return m;
+    }
+    const sumChars = (chars) => { const m = getValueMap(); return chars.reduce((acc, ch) => acc + (m[ch]?.val || 0), 0); };
+    const hasDifferentLetter = (a, b) => {
+        const sa = new Set(a), sb = new Set(b);
+        return [...sb].some(c => !sa.has(c)) || [...sa].some(c => !sb.has(c));
+    };
+
+    function getLevelPalette(level) {
+        if (level >= MAX_LEVEL) {
+            return {
+                accent: "#fda4af",
+                border: "#fb7185",
+                frame: "linear-gradient(125deg, #f43f5e 0%, #f59e0b 45%, #e11d48 100%)"
+            };
+        }
+        if (level >= 40) {
+            return {
+                accent: "#fde68a",
+                border: "#f59e0b",
+                frame: "linear-gradient(125deg, #f59e0b 0%, #dc2626 50%, #a855f7 100%)"
+            };
+        }
+        if (level >= 10) {
+            return {
+                accent: "#6ee7b7",
+                border: "#10b981",
+                frame: "linear-gradient(125deg, #10b981 0%, #22d3ee 50%, #f59e0b 100%)"
+            };
+        }
+        if (level >= 3) {
+            return {
+                accent: "#e9d5ff",
+                border: "#a855f7",
+                frame: "linear-gradient(125deg, #a855f7 0%, #38bdf8 55%, #f59e0b 100%)"
+            };
+        }
+        return state.theme === "birana"
+            ? { accent: "#6b3b07", border: "#9a5b13", frame: "linear-gradient(125deg, #0e7490 0%, #9a5b13 38%, #991b1b 72%, #1c140d 100%)" }
+            : { accent: "#fde68a", border: "#f59e0b", frame: "linear-gradient(125deg, #22d3ee 0%, #3b82f6 35%, #a855f7 75%, #ec4899 100%)" };
+    }
+
+    function setBanner(msg, tone = "") {
+        const el = document.getElementById("status-banner");
+        if (el) { el.textContent = msg; el.dataset.tone = tone; }
+    }
+
+    function createSvgEl(tag, attrs = {}) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+        return el;
+    }
+
+    function renderPanTokens(groupId, chars, centerX, isPlayer) {
+        const group = document.getElementById(groupId);
+        if (!group) return;
+        group.innerHTML = "";
+        if (!chars.length) {
+            if (isPlayer && state.phase === "playing") {
+                const prompt = createSvgEl("text", { x: centerX, y: 164, "text-anchor": "middle", fill: "var(--text-muted)", "font-size": "11", "font-weight": "700" });
+                prompt.textContent = "Add letters";
+                group.appendChild(prompt);
+            }
+            return;
+        }
+        const map = getValueMap();
+        const cfg = getLevelConfig(state.level);
+        const hideVals = cfg.hideTotals;
+        const twoRows = chars.length > 4;
+        const tokenW = twoRows ? 34 : (chars.length === 4 ? 36 : 44);
+        const gap = twoRows ? 5 : (chars.length === 4 ? 5 : 8);
+
+        chars.forEach((ch, idx) => {
+            const info = map[ch] || { char: ch, val: 0, tier: "units" };
+            let row = 0, col = idx, rowLen = chars.length;
+            if (twoRows) {
+                if (idx < 4) { row = 0; col = idx; rowLen = 4; }
+                else { row = 1; col = idx - 4; rowLen = chars.length - 4; }
+            }
+            const totalW = rowLen * tokenW + (rowLen - 1) * gap;
+            const x = centerX - totalW / 2 + col * (tokenW + gap);
+            const y = twoRows ? (row === 0 ? 142 : 103) : 132;
+            const g = createSvgEl("g", { transform: `translate(${x}, ${y})` });
+
+            if (isPlayer) {
+                g.style.cursor = "pointer";
+                g.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    if (!state.active) return;
+                    clearTranslitBuffer();
+                    state.undoStack.push([...state.playerLetters]);
+                    state.redoStack = [];
+                    state.playerLetters.splice(idx, 1);
+                    audio.playSfx("cancel");
+                    render();
+                });
+            }
+            const cls = info.tier === "hundreds" ? "gem-token-violet" : (info.tier === "tens" ? "gem-token-cyan" : "gem-token-gold");
+            const s = tokenW / 48;
+            const poly = createSvgEl("polygon", {
+                points: `${10*s},0 ${38*s},0 ${48*s},${10*s} ${48*s},${38*s} ${38*s},${48*s} ${10*s},${48*s} 0,${38*s} 0,${10*s}`,
+                class: cls
+            });
+            const charTxt = createSvgEl("text", {
+                x: tokenW / 2, y: hideVals ? tokenW * 0.62 : tokenW * 0.52,
+                "text-anchor": "middle", fill: "var(--token-text)",
+                "font-family": "Noto Serif Ethiopic, serif", "font-size": tokenW > 40 ? "19" : "15", "font-weight": "800"
+            });
+            charTxt.textContent = info.char;
+            g.append(poly, charTxt);
+
+            if (!hideVals) {
+                const valTxt = createSvgEl("text", {
+                    x: tokenW / 2, y: tokenW * 0.85, "text-anchor": "middle",
+                    fill: "var(--token-sub)", "font-size": "9.5", "font-weight": "800"
+                });
+                valTxt.textContent = info.val.toLocaleString();
+                g.appendChild(valTxt);
+            }
+            group.appendChild(g);
+        });
+    }
+
+    function updateScalePhysics(leftVal, rightVal) {
+        const diff = leftVal - rightVal;
+        const maxVal = Math.max(leftVal, rightVal, 1);
+        const deg = (state.isBalancedVisual || state.phase === "idle") ? 0 : Math.max(-8.5, Math.min(8.5, (diff / maxVal) * 8.5));
+
+        const beam = document.getElementById("scale-beam-group");
+        const leftPan = document.getElementById("left-pan-assembly");
+        const rightPan = document.getElementById("right-pan-assembly");
+        const pivotRing = document.getElementById("pivot-ring");
+        const pivotCore = document.getElementById("pivot-core");
+
+        if (beam) {
+            beam.style.transform = `rotate(${deg.toFixed(2)}deg)`;
+            beam.classList.toggle("scale-balanced-glow", state.isBalancedVisual);
+        }
+        if (leftPan) leftPan.style.transform = `rotate(${(-deg).toFixed(2)}deg)`;
+        if (rightPan) rightPan.style.transform = `rotate(${(-deg).toFixed(2)}deg)`;
+
+        if (pivotRing && pivotCore) {
+            const balancedColor = state.theme === "birana" ? "#0891b2" : "#34d399";
+            if (state.isBalancedVisual) {
+                pivotRing.setAttribute("stroke", balancedColor);
+                pivotCore.setAttribute("fill", balancedColor);
+            } else {
+                pivotRing.setAttribute("stroke", "#fbbf24");
+                pivotCore.setAttribute("fill", state.theme === "birana" ? "#0e7490" : "#38bdf8");
+            }
+        }
+    }
+
+    function renderKeyboard() {
+        const grid = document.getElementById("kbd-grid");
+        if (!grid) return;
+        const map = getValueMap();
+        const hideVals = getLevelConfig(state.level).hideTotals;
+        const list = state.filter === "all" ? ABUGIDA : ABUGIDA.filter(x => x.tier === state.filter);
+
+        grid.innerHTML = "";
+        list.forEach(item => {
+            const info = map[item.char];
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `mizan-key tier-${item.tier}${state.hintedChar === item.char ? " hinted" : ""}`;
+            btn.innerHTML = `
+                <span class="mizan-key-char">${item.char}</span>
+                <span class="mizan-key-sub">${hideVals ? item.keys[0] : `${item.keys[0]} • ${info.val}`}</span>
+            `;
+            btn.addEventListener("click", () => pushPlayerLetter(item.char));
+            grid.appendChild(btn);
+        });
+    }
+
+    function syncSettingsUI() {
+        document.querySelectorAll("[data-theme-val]").forEach(b => b.classList.toggle("active", b.dataset.themeVal === state.theme));
+        document.querySelectorAll("[data-gematria-val]").forEach(b => b.classList.toggle("active", b.dataset.gematriaVal === state.gematria));
+        document.querySelectorAll("[data-mode-val]").forEach(b => b.classList.toggle("active", b.dataset.modeVal === state.playMode));
+        document.querySelectorAll("[data-anchor-val]").forEach(b => b.classList.toggle("pan-active", b.dataset.anchorVal === state.anchorPan));
+        document.querySelectorAll("[data-device-val]").forEach(b => b.classList.toggle("active", b.dataset.deviceVal === state.deviceMode));
+        const saveBtn = document.getElementById("toggle-save-progress");
+        if (saveBtn) {
+            saveBtn.textContent = state.saveProgress ? "ON" : "OFF";
+            saveBtn.classList.toggle("btn-check", state.saveProgress);
+        }
+        const optName = document.getElementById("opt-player-name");
+        if (optName && document.activeElement !== optName) {
+            optName.value = state.hasCustomName ? state.playerName : "";
+        }
+    }
+
+    function renderAudioModal() {
+        const modal = document.getElementById("ethio-audio-modal");
+        if (modal) {
+            modal.style.setProperty("--audio-bg-image", AUDIO_BACKGROUND_IMAGE ? `url("${AUDIO_BACKGROUND_IMAGE}")` : "none");
+        }
+
+        const offlineSupported = canCacheOffline();
+        const cacheNote = document.getElementById("ethio-cache-note");
+        if (cacheNote) cacheNote.hidden = offlineSupported;
+
+        const instRow = document.getElementById("ethio-inst-row");
+        const selectEl = document.getElementById("ethio-track-select");
+        const listEl = document.getElementById("ethio-track-list");
+        if (!instRow || !selectEl || !listEl) return;
+
+        instRow.innerHTML = "";
+        Object.entries(AUDIO_CATALOG.instruments).forEach(([key, inst]) => {
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = `ethio-inst-card${key === state.audioInst ? " active" : ""}`;
+
+            const artWrap = document.createElement("div");
+            artWrap.className = "ethio-inst-art-wrap";
+            const img = document.createElement("img");
+            img.src = inst.image;
+            img.alt = inst.label;
+            img.className = "ethio-inst-art";
+            img.onerror = () => { artWrap.textContent = inst.icon || "🎵"; };
+            artWrap.appendChild(img);
+
+            const body = document.createElement("div");
+            body.className = "ethio-inst-body";
+            body.innerHTML = `<div class="ethio-inst-name">${inst.label}</div><div class="ethio-inst-tag">${inst.tagline || ""}</div>`;
+            card.append(artWrap, body);
+            card.addEventListener("click", () => {
+                state.audioInst = key;
+                saveState();
+                renderAudioModal();
+            });
+            instRow.appendChild(card);
+        });
+
+        const currentInst = AUDIO_CATALOG.instruments[state.audioInst] || Object.values(AUDIO_CATALOG.instruments)[0];
+        const tracks = currentInst?.tracks || [];
+
+        selectEl.innerHTML = "";
+        tracks.forEach(tr => {
+            const opt = document.createElement("option");
+            opt.value = tr.id;
+            opt.textContent = `${tr.title} — ${tr.meta}`;
+            if (tr.id === state.activeAudioTrackId) opt.selected = true;
+            selectEl.appendChild(opt);
+        });
+
+        listEl.innerHTML = "";
+        tracks.forEach(tr => {
+            const saved = state.audioLibrary.includes(tr.id);
+            const loading = state.cachingTrackIds.includes(tr.id);
+            const isActive = tr.id === state.activeAudioTrackId;
+            const row = document.createElement("div");
+            row.className = `ethio-track-item${isActive ? " active" : ""}`;
+
+            const playBtn = document.createElement("button");
+            playBtn.type = "button";
+            playBtn.className = "ethio-play-mini";
+            playBtn.textContent = isActive && audio.playing ? "❚❚" : "▶";
+            playBtn.title = isActive && audio.playing ? "Pause" : "Play";
+            playBtn.addEventListener("click", async () => {
+                state.activeAudioTrackId = tr.id;
+                await audio.togglePlay(tr.id);
+                saveState();
+                renderAudioModal();
+            });
+
+            const info = document.createElement("div");
+            const metaText = isActive && audio.lastError ? audio.lastError : `${currentInst.label} • ${tr.meta}`;
+            const metaClass = isActive && audio.lastError ? "ethio-track-meta error" : "ethio-track-meta";
+            info.innerHTML = `<div class="ethio-track-title">${tr.title}</div><div class="${metaClass}">${metaText}</div>`;
+
+            const addBtn = document.createElement("button");
+            addBtn.type = "button";
+            if (loading) {
+                addBtn.className = "ethio-add-btn loading";
+                addBtn.disabled = true;
+                addBtn.title = "Saving offline...";
+            } else if (saved) {
+                addBtn.className = isActive ? "ethio-add-btn active-mark" : "ethio-add-btn saved";
+                addBtn.textContent = "✓";
+                addBtn.title = "Saved in browser library (click to remove)";
+            } else if (!offlineSupported) {
+                addBtn.className = "ethio-add-btn";
+                addBtn.textContent = "+";
+                addBtn.disabled = true;
+                addBtn.title = "Offline caching requires HTTPS or localhost";
+            } else {
+                addBtn.className = "ethio-add-btn";
+                addBtn.textContent = "+";
+                addBtn.title = "Save to browser library & play";
+            }
+
+            addBtn.addEventListener("click", async () => {
+                if (loading || !offlineSupported) return;
+                if (saved) {
+                    state.audioLibrary = state.audioLibrary.filter(id => id !== tr.id);
+                    await audio.evictOffline(tr.src);
+                    saveState();
+                    renderAudioModal();
+                    return;
+                }
+                state.cachingTrackIds.push(tr.id);
+                renderAudioModal();
+                const ok = await audio.cacheForOffline(tr.src);
+                state.cachingTrackIds = state.cachingTrackIds.filter(id => id !== tr.id);
+                if (ok) {
+                    if (!state.audioLibrary.includes(tr.id)) state.audioLibrary.push(tr.id);
+                    state.activeAudioTrackId = tr.id;
+                    await audio.loadTrack(tr.id, true);
+                } else {
+                    state.activeAudioTrackId = tr.id;
+                    audio.lastError = "Save failed — check file path or server";
+                    await audio.loadTrack(tr.id, false);
+                }
+                saveState();
+                renderAudioModal();
+            });
+
+            row.append(playBtn, info, addBtn);
+            listEl.appendChild(row);
+        });
+
+        const activeTrack = audio.findTrack(state.activeAudioTrackId);
+        const playerBar = document.getElementById("ethio-player-bar");
+        const subEl = document.getElementById("ethio-now-sub");
+        playerBar?.classList.toggle("is-active", Boolean(activeTrack));
+        document.getElementById("ethio-now-title").textContent = activeTrack ? activeTrack.title : "No track selected";
+        if (subEl) {
+            subEl.textContent = activeTrack
+                ? (audio.lastError || `${activeTrack.instLabel} • ${activeTrack.meta}`)
+                : "Select a track above";
+            subEl.classList.toggle("error", Boolean(activeTrack && audio.lastError));
+        }
+        const mainPlayBtn = document.getElementById("ethio-play-btn");
+        mainPlayBtn.textContent = activeTrack && audio.playing ? "❚❚" : "▶";
+        document.getElementById("ethio-loop-btn").classList.toggle("active", state.audioLoop);
+        document.getElementById("ethio-volume").value = String(state.audioVolume);
+        const sfxBtn = document.getElementById("ethio-sfx-btn");
+        sfxBtn.textContent = state.sfxEnabled ? "SFX: ON" : "SFX: OFF";
+        sfxBtn.classList.toggle("active", state.sfxEnabled);
+    }
+
+    function render() {
+        document.documentElement.dataset.theme = state.theme;
+        document.documentElement.dataset.deviceMode = state.deviceMode;
+
+        state.level = computeLevel(state.solved);
+        const cfg = getLevelConfig(state.level);
+        const hideTotals = cfg.hideTotals;
+        const palette = getLevelPalette(state.level);
+        document.documentElement.style.setProperty("--level-accent", palette.accent);
+        document.documentElement.style.setProperty("--level-border", palette.border);
+        document.documentElement.style.setProperty("--frame-grad", palette.frame);
+
+        const levelSuffix = state.level >= MAX_LEVEL ? "MAX" : state.playMode.toUpperCase();
+        document.getElementById("level-badge").textContent = `LEVEL ${state.level} • ${levelSuffix}`;
+        document.getElementById("mode-chip").textContent = state.gematria === "1-800" ? "Standard 1–800" : "Common 1–26";
+        document.getElementById("tier-chip").textContent = cfg.label;
+        document.getElementById("hud-time").textContent = `${state.timeLeft}s`;
+        document.getElementById("hud-score").textContent = state.score.toLocaleString();
+        document.getElementById("hud-streak").textContent = state.streak;
+        document.getElementById("hud-best").textContent = state.best[state.gematria].toLocaleString();
+
+        const timerBtn = document.getElementById("timer-refresh-btn");
+        if (timerBtn) {
+            const isPlaying = state.phase === "playing";
+            timerBtn.textContent = isPlaying ? "↻" : "▶";
+            timerBtn.title = isPlaying ? "Restart Round" : "Start Round";
+            timerBtn.setAttribute("aria-label", timerBtn.title);
+            timerBtn.classList.toggle("always-show", !isPlaying);
+        }
+
+        const startOverlay = document.getElementById("arena-start-overlay");
+        const startBtn = document.getElementById("arena-start-btn");
+        const startSub = document.getElementById("arena-start-sub");
+        if (startOverlay && startBtn && startSub) {
+            if (state.phase === "idle") {
+                startOverlay.hidden = false;
+                startBtn.textContent = "▶ START";
+                startSub.textContent = `Level ${state.level} • 60s round • Press Start or Enter`;
+            } else if (state.phase === "gameover") {
+                startOverlay.hidden = false;
+                startBtn.textContent = "↻ PLAY AGAIN";
+                startSub.textContent = `${state.sessionSolved} solved this round • Press to play again`;
+            } else {
+                startOverlay.hidden = true;
+            }
+        }
+
+        syncSettingsUI();
+
+        const leftIsAnchor = state.anchorPan === "left";
+        const leftChars = leftIsAnchor ? state.anchorLetters : state.playerLetters;
+        const rightChars = leftIsAnchor ? state.playerLetters : state.anchorLetters;
+
+        document.getElementById("left-pan-label").textContent = leftIsAnchor ? "LEFT (ANCHOR)" : "LEFT (YOURS)";
+        document.getElementById("right-pan-label").textContent = !leftIsAnchor ? "RIGHT (ANCHOR)" : "RIGHT (YOURS)";
+        document.getElementById("left-pan-assembly").classList.toggle("pan-interactive", !leftIsAnchor);
+        document.getElementById("right-pan-assembly").classList.toggle("pan-interactive", leftIsAnchor);
+
+        renderPanTokens("left-pan-tokens", leftChars, 170, !leftIsAnchor);
+        renderPanTokens("right-pan-tokens", rightChars, 590, leftIsAnchor);
+
+        const leftVal = sumChars(leftChars);
+        const rightVal = sumChars(rightChars);
+
+        document.getElementById("left-total-box").style.display = (hideTotals || state.phase === "idle") ? "none" : "block";
+        document.getElementById("right-total-box").style.display = (hideTotals || state.phase === "idle") ? "none" : "block";
+        document.getElementById("left-total-svg").textContent = `Total: ${leftVal.toLocaleString()}`;
+        document.getElementById("right-total-svg").textContent = `Total: ${rightVal.toLocaleString()}`;
+
+        updateScalePhysics(leftVal, rightVal);
+        renderKeyboard();
+
+        const hintBtn = document.getElementById("hint-btn");
+        if (state.phase !== "playing" || !state.hintQueue.length) {
+            hintBtn.textContent = state.hintQueue.length ? "💡 HINT" : "NO HINTS";
+            hintBtn.disabled = true;
+        } else {
+            hintBtn.textContent = state.hintQueue[0] === "hint-2" ? "💡 HINT 2" : "💡 HINT 1";
+            hintBtn.disabled = false;
+        }
+
+        document.getElementById("undo-btn").disabled = !state.active || !state.undoStack.length;
+        document.getElementById("redo-btn").disabled = !state.active || !state.redoStack.length;
+        document.getElementById("clear-btn").disabled = !state.active || !state.playerLetters.length;
+        document.getElementById("submit-btn").disabled = !state.active;
+    }
+
+    function clearTranslitBuffer() {
+        clearTimeout(state.keyTimer);
+        state.keyTimer = null;
+        state.keyBuffer = "";
+    }
+
+    function flushTranslitBuffer() {
+        if (!state.keyBuffer) return;
+        const pending = state.keyBuffer;
+        clearTranslitBuffer();
+        const hit = TRANSLIT_ENTRIES.find(e => e.k === pending);
+        if (hit) pushPlayerLetter(hit.char);
+    }
+
+    function pulseStartButton() {
+        const btn = document.getElementById("arena-start-btn");
+        if (!btn) return;
+        btn.classList.remove("pulse");
+        void btn.offsetWidth;
+        btn.classList.add("pulse");
+    }
+
+    function pickAnchorLetters() {
+        const cfg = getLevelConfig(state.level);
+        const candidates = ABUGIDA.filter(item => item.base <= cfg.poolMaxBase);
+        const pool = [...candidates].sort(() => nextRand() - 0.5);
+        return pool.slice(0, cfg.anchorCount).map(x => x.char);
+    }
+
+    function nextRound() {
+        const cfg = getLevelConfig(state.level);
+        state.isBalancedVisual = false;
+        state.playerLetters = [];
+        state.undoStack = [];
+        state.redoStack = [];
+        state.hintQueue = [...cfg.hints];
+        state.hintedChar = null;
+        clearTranslitBuffer();
+        state.anchorLetters = pickAnchorLetters();
+        render();
+    }
+
+    function prepareIdleSession() {
+        clearInterval(state.timerId);
+        state.timerId = null;
+        clearTranslitBuffer();
+        initDailySeed();
+        state.level = computeLevel(state.solved);
+        state.timeLeft = 60;
+        state.elapsedSec = 0;
+        state.sessionSolved = 0;
+        state.phase = "idle";
+        state.active = false;
+        state.isBalancedVisual = false;
+        state.anchorLetters = [];
+        state.playerLetters = [];
+        state.undoStack = [];
+        state.redoStack = [];
+        state.hintQueue = [...getLevelConfig(state.level).hints];
+        state.hintedChar = null;
+        setBanner("Press Start to begin");
+        render();
+    }
+
+    function startSession(opts = {}) {
+        const fullReset = Boolean(opts.fullReset);
+        clearInterval(state.timerId);
+        clearTranslitBuffer();
+        initDailySeed();
+        if (fullReset) {
+            state.score = 0;
+            state.streak = 0;
+            state.bestStreak = 0;
+            state.solved = 0;
+            state.level = 1;
+            state.savePromptAnswered = false;
+            state.level3NamePrompted = false;
+            saveState();
+        } else {
+            state.level = computeLevel(state.solved);
+        }
+        state.timeLeft = 60;
+        state.elapsedSec = 0;
+        state.sessionSolved = 0;
+        state.phase = "playing";
+        state.active = true;
+        document.getElementById("poster-overlay").classList.remove("open");
+        setBanner(`Level ${state.level}${state.level === MAX_LEVEL ? " MAX" : ""} Ready`);
+        nextRound();
+
+        // Countdown runs continuously without pausing when modals are open
+        state.timerId = setInterval(() => {
+            if (state.phase !== "playing" || !state.active) return;
+            state.timeLeft--;
+            state.elapsedSec++;
+            if (state.timeLeft <= 0) {
+                state.timeLeft = 0;
+                state.active = false;
+                state.phase = "gameover";
+                clearInterval(state.timerId);
+                state.timerId = null;
+                openPosterModal(true);
+            }
+            render();
+        }, 1000);
+    }
+
+    function pushPlayerLetter(ch) {
+        if (state.phase !== "playing") { pulseStartButton(); return; }
+        if (!state.active || !ch || state.playerLetters.length >= MAX_PLAYER_LETTERS) return;
+        state.undoStack.push([...state.playerLetters]);
+        state.redoStack = [];
+        state.playerLetters.push(ch);
+        if (state.hintedChar === ch) state.hintedChar = null;
+        audio.playSfx("click");
+        render();
+    }
+
+    function doUndo() {
+        clearTranslitBuffer();
+        if (!state.undoStack.length || !state.active) return;
+        state.redoStack.push([...state.playerLetters]);
+        state.playerLetters = state.undoStack.pop();
+        audio.playSfx("cancel");
+        render();
+    }
+
+    function doRedo() {
+        clearTranslitBuffer();
+        if (!state.redoStack.length || !state.active) return;
+        state.undoStack.push([...state.playerLetters]);
+        state.playerLetters = state.redoStack.pop();
+        audio.playSfx("click");
+        render();
+    }
+
+    function doClear() {
+        clearTranslitBuffer();
+        if (!state.playerLetters.length || !state.active) return;
+        state.undoStack.push([...state.playerLetters]);
+        state.redoStack = [];
+        state.playerLetters = [];
+        audio.playSfx("cancel");
+        render();
+    }
+
+    function doPopLast() {
+        if (state.keyBuffer) {
+            clearTranslitBuffer();
+            return;
+        }
+        if (!state.playerLetters.length || !state.active) return;
+        state.undoStack.push([...state.playerLetters]);
+        state.redoStack = [];
+        state.playerLetters.pop();
+        audio.playSfx("cancel");
+        render();
+    }
+
+    // 220ms smart buffer for 2-letter transliteration keys (e.g. a vs aa, s vs ss, P vs PP)
+    function handleTranslitChar(ch) {
+        if (state.phase !== "playing") { pulseStartButton(); return; }
+        if (!ch || ch === " " || !state.active) return;
+        clearTimeout(state.keyTimer);
+
+        const candidate = state.keyBuffer + ch;
+        const exactTwo = TRANSLIT_ENTRIES.find(e => e.k.length === 2 && candidate.endsWith(e.k));
+        if (exactTwo) {
+            state.keyBuffer = "";
+            pushPlayerLetter(exactTwo.char);
+            return;
+        }
+
+        if (state.keyBuffer.length === 1) {
+            const prevHit = TRANSLIT_ENTRIES.find(e => e.k === state.keyBuffer);
+            state.keyBuffer = "";
+            if (prevHit) pushPlayerLetter(prevHit.char);
+        }
+
+        state.keyBuffer = ch;
+        const hasLongerPrefix = TRANSLIT_ENTRIES.some(e => e.k.length > 1 && e.k.startsWith(ch));
+        const exactOne = TRANSLIT_ENTRIES.find(e => e.k === ch);
+
+        if (exactOne && !hasLongerPrefix) {
+            state.keyBuffer = "";
+            pushPlayerLetter(exactOne.char);
+        } else if (exactOne && hasLongerPrefix) {
+            state.keyTimer = setTimeout(() => {
+                if (state.keyBuffer === ch) {
+                    state.keyBuffer = "";
+                    pushPlayerLetter(exactOne.char);
+                }
+            }, 220);
+        } else if (hasLongerPrefix) {
+            state.keyTimer = setTimeout(() => {
+                if (state.keyBuffer === ch) state.keyBuffer = "";
+            }, 600);
+        } else {
+            state.keyBuffer = "";
+        }
+    }
+
+    function checkMatch() {
+        flushTranslitBuffer();
+        if (state.phase !== "playing" || !state.active) return;
+        if (!state.playerLetters.length) {
+            audio.playSfx("cancel");
+            setBanner("Add letters", "warn");
+            return;
+        }
+        if (!hasDifferentLetter(state.anchorLetters, state.playerLetters)) {
+            audio.playSfx("cancel");
+            setBanner("Need ≥1 different letter", "warn");
+            return;
+        }
+        const aSum = sumChars(state.anchorLetters);
+        const pSum = sumChars(state.playerLetters);
+        if (aSum === pSum) {
+            const cfg = getLevelConfig(state.level);
+            state.active = false;
+            state.isBalancedVisual = true;
+            audio.playSfx("embilta");
+            state.solved++;
+            state.sessionSolved++;
+            state.streak++;
+            if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+            state.score += 100 + state.level * 10 + state.streak * 15;
+            state.timeLeft = Math.min(99, state.timeLeft + cfg.timeBonus);
+            state.level = computeLevel(state.solved);
+            if (state.score > state.best[state.gematria]) state.best[state.gematria] = state.score;
+            saveState();
+            setBanner(state.level === MAX_LEVEL ? "Balanced • MAX 99" : "Balanced", "ok");
+            render();
+            setTimeout(() => {
+                if (state.phase !== "playing") return;
+                state.active = true;
+                nextRound();
+            }, 700);
+        } else {
+            audio.playSfx("cancel");
+            state.streak = 0;
+            saveState();
+            setBanner(pSum < aSum ? "Lighter" : "Heavier", "warn");
+            render();
+        }
+    }
+
+    function getPosterTier() {
+        const avgSec = state.sessionSolved > 0 ? (state.elapsedSec / state.sessionSolved) : 99;
+        if (state.level >= MAX_LEVEL) {
+            return {
+                name: "MIZAN MASTER 99", isLight: false,
+                bg1: "#2a0916", bg2: "#10050a", border: "#fb7185", accent: "#fda4af", titleCol: "#ffe4e6"
+            };
+        }
+        if (state.sessionSolved >= 10 && avgSec <= 6) {
+            const birana = state.theme === "birana";
+            return {
+                name: birana ? "BIRANA ROYAL" : "NEON ROYAL", isLight: birana,
+                bg1: birana ? "#fef6e0" : "#120c24",
+                bg2: birana ? "#dfc28d" : "#090b12",
+                border: birana ? "#991b1b" : "#a855f7",
+                accent: birana ? "#0e7490" : "#22d3ee",
+                titleCol: birana ? "#1c140d" : "#fde68a"
+            };
+        }
+        if (state.sessionSolved >= 6 || state.score >= 700) {
+            return { name: "GOLD TIER", isLight: false, bg1: "#261c0a", bg2: "#120d04", border: "#f59e0b", accent: "#fde68a", titleCol: "#fef3c7" };
+        }
+        if (state.sessionSolved >= 3 || state.score >= 300) {
+            return { name: "SILVER TIER", isLight: false, bg1: "#17202e", bg2: "#0d131c", border: "#94a3b8", accent: "#38bdf8", titleCol: "#f1f5f9" };
+        }
+        return { name: "BRONZE TIER", isLight: false, bg1: "#221610", bg2: "#120b08", border: "#b45309", accent: "#fbbf24", titleCol: "#fde68a" };
+    }
+
+    // Manual rounded-rect path (safe on older Android WebViews without ctx.roundRect)
+    function drawRoundRect(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+    }
+
+    function drawResultPoster() {
+        const canvas = document.getElementById("poster-canvas");
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height;
+        const tier = getPosterTier();
+        const avgSpeed = state.sessionSolved > 0 ? `${(state.elapsedSec / state.sessionSolved).toFixed(1)}s/round` : "—";
+        const lvChip = state.level >= MAX_LEVEL ? "Lv 99 MAX" : `Lv ${state.level}`;
+        const panelFill = tier.isLight ? "rgba(28, 20, 13, 0.08)" : "rgba(255, 255, 255, 0.07)";
+
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, tier.bg1);
+        grad.addColorStop(1, tier.bg2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = tier.border; ctx.lineWidth = 4; ctx.strokeRect(16, 16, W - 32, H - 32);
+        ctx.strokeStyle = tier.accent; ctx.lineWidth = 1.5; ctx.strokeRect(24, 24, W - 48, H - 48);
+
+        ctx.fillStyle = tier.accent; ctx.font = "800 12px Inter, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(tier.name, W / 2, 50);
+
+        ctx.fillStyle = tier.titleCol; ctx.font = "800 26px Cinzel, serif";
+        ctx.fillText("MIZAN — GEMATRIA SCALE", W / 2, 82);
+
+        const logoEl = document.getElementById("brand-logo-img");
+        const logoSrc = logoEl?.getAttribute("src")?.trim() || "";
+        const hasValidLogo = Boolean(logoEl && logoSrc && logoEl.complete && logoEl.naturalWidth > 0);
+        if (hasValidLogo) {
+            try {
+                ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 130, 32, 0, Math.PI * 2); ctx.clip();
+                ctx.drawImage(logoEl, W / 2 - 32, 98, 64, 64); ctx.restore();
+            } catch (_) {
+                ctx.beginPath(); ctx.arc(W / 2, 130, 30, 0, Math.PI * 2);
+                ctx.strokeStyle = tier.accent; ctx.lineWidth = 2.5; ctx.stroke();
+                ctx.fillStyle = tier.titleCol; ctx.font = "800 23px Inter, sans-serif"; ctx.fillText("⚖", W / 2, 139);
+            }
+        } else {
+            ctx.beginPath(); ctx.arc(W / 2, 130, 30, 0, Math.PI * 2);
+            ctx.strokeStyle = tier.accent; ctx.lineWidth = 2.5; ctx.stroke();
+            ctx.fillStyle = tier.titleCol; ctx.font = "800 23px Inter, sans-serif"; ctx.fillText("⚖", W / 2, 139);
+        }
+
+        ctx.fillStyle = tier.titleCol; ctx.font = "800 22px Cinzel, 'Noto Serif Ethiopic', serif";
+        ctx.fillText(state.playerName || "Scholar", W / 2, 186);
+
+        const chips = [
+            todayKey(),
+            state.gematria === "1-800" ? "Standard 800" : "Common 26",
+            state.playMode.toUpperCase(),
+            lvChip,
+            avgSpeed
+        ];
+        ctx.font = "700 11px Inter, sans-serif";
+        const chipWidths = chips.map(c => ctx.measureText(c).width + 22);
+        const totalChipW = chipWidths.reduce((a, b) => a + b, 0) + (chips.length - 1) * 8;
+        let cx = (W - totalChipW) / 2;
+        chips.forEach((label, i) => {
+            const cw = chipWidths[i];
+            ctx.fillStyle = panelFill;
+            drawRoundRect(ctx, cx, 200, cw, 24, 12);
+            ctx.fill();
+            ctx.strokeStyle = tier.accent; ctx.lineWidth = 1; ctx.stroke();
+            ctx.fillStyle = tier.accent;
+            ctx.fillText(label, cx + cw / 2, 216);
+            cx += cw + 8;
+        });
+
+        const stats = [
+            { label: "SCORE", val: state.score.toLocaleString() },
+            { label: "SOLVED", val: String(state.sessionSolved) },
+            { label: "STREAK", val: String(state.bestStreak) }
+        ];
+        stats.forEach((st, i) => {
+            const bx = 90 + i * 190, by = 244;
+            ctx.fillStyle = panelFill;
+            drawRoundRect(ctx, bx, by, 160, 88, 12); ctx.fill();
+            ctx.strokeStyle = tier.border; ctx.lineWidth = 1.5; ctx.stroke();
+            ctx.fillStyle = tier.accent; ctx.font = "800 12px Inter, sans-serif"; ctx.fillText(st.label, bx + 80, by + 28);
+            ctx.fillStyle = tier.titleCol; ctx.font = "800 28px Inter, sans-serif"; ctx.fillText(st.val, bx + 80, by + 66);
+        });
+
+        ctx.fillStyle = panelFill;
+        drawRoundRect(ctx, 130, 360, W - 260, 48, 14); ctx.fill();
+        ctx.strokeStyle = tier.accent; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.fillStyle = tier.titleCol; ctx.font = "800 14px Inter, sans-serif";
+        ctx.fillText(GAME_LINK, W / 2, 384);
+        ctx.fillStyle = tier.accent; ctx.font = "600 11px Inter, sans-serif";
+        ctx.fillText("Ethiopian Abugida Gematria • Mizan", W / 2, 401);
+    }
+
+    function openPosterModal(isGameOver = false) {
+        const lvLabel = state.level >= MAX_LEVEL ? "Level 99 MAX" : `Level ${state.level}`;
+        document.getElementById("poster-title").textContent = isGameOver ? "⏱ TIME'S UP" : "🖼 RESULT POSTER";
+        document.getElementById("poster-summary").textContent =
+            `${state.playerName} • ${todayKey()} • ${lvLabel} • ${state.sessionSolved} solved • ${state.score.toLocaleString()} pts`;
+
+        const consentBox = document.getElementById("save-consent-box");
+        const nameBox = document.getElementById("level3-name-box");
+        consentBox.hidden = !(isGameOver && !state.savePromptAnswered && !state.saveProgress);
+        const showNamePrompt = Boolean(isGameOver && state.level >= 3 && !state.hasCustomName && !state.level3NamePrompted);
+        nameBox.hidden = !showNamePrompt;
+        if (showNamePrompt) {
+            document.getElementById("level3-name-input").value = "";
+        }
+        document.getElementById("restart-lv1-btn").hidden = state.level < MAX_LEVEL;
+
+        drawResultPoster();
+        document.getElementById("poster-overlay").classList.add("open");
+    }
+
+    function saveState() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                theme: state.theme,
+                deviceMode: state.deviceMode,
+                gematria: state.gematria,
+                playMode: state.playMode,
+                anchorPan: state.anchorPan,
+                playerName: state.playerName,
+                hasCustomName: state.hasCustomName,
+                best: state.best,
+                saveProgress: state.saveProgress,
+                savePromptAnswered: state.savePromptAnswered,
+                level3NamePrompted: state.level3NamePrompted,
+                audioInst: state.audioInst,
+                audioLibrary: state.audioLibrary,
+                activeAudioTrackId: state.activeAudioTrackId,
+                audioLoop: state.audioLoop,
+                audioVolume: state.audioVolume,
+                sfxEnabled: state.sfxEnabled,
+                progress: state.saveProgress ? {
+                    solved: state.solved,
+                    score: state.score,
+                    streak: state.streak,
+                    bestStreak: state.bestStreak
+                } : null
+            }));
+        } catch (_) {}
+    }
+
+    function loadState() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+            if (raw) {
+                Object.assign(state, raw, { best: { ...state.best, ...(raw.best || {}) } });
+                state.playerName = formatScholarName(raw.playerName) || "Scholar";
+                state.hasCustomName = Boolean(raw.hasCustomName && state.playerName !== "Scholar");
+                if (typeof raw.audioVolume === "number") state.audioVolume = Math.max(0, Math.min(1, raw.audioVolume));
+                if (typeof raw.sfxEnabled === "boolean") state.sfxEnabled = raw.sfxEnabled;
+                if (raw.saveProgress && raw.progress) {
+                    state.solved = Math.max(0, Number(raw.progress.solved) || 0);
+                    state.score = Math.max(0, Number(raw.progress.score) || 0);
+                    state.streak = Math.max(0, Number(raw.progress.streak) || 0);
+                    state.bestStreak = Math.max(0, Number(raw.progress.bestStreak) || 0);
+                } else {
+                    state.solved = 0; state.score = 0; state.streak = 0; state.bestStreak = 0;
+                }
+                state.level = computeLevel(state.solved);
+            }
+        } catch (_) {}
+        reconcileAudioCatalog();
+    }
+
+    function openStudyModal() {
+        const map = getValueMap();
+        document.getElementById("study-list").innerHTML = ABUGIDA.map(item => `
+            <div class="study-card">
+                <span style="font-family:'Noto Serif Ethiopic',serif;font-size:18px;color:var(--amber-light);">${item.char}</span>
+                <span style="color:var(--text-muted);font-size:11px;">${item.keys[0]}</span>
+                <span style="color:var(--cyan);font-variant-numeric:tabular-nums;">${map[item.char].val.toLocaleString()}</span>
+            </div>
+        `).join("");
+        document.getElementById("study-overlay").classList.add("open");
+    }
+
+    function openSettingsModal() {
+        state.playerName = formatScholarName(state.playerName) || "Scholar";
+        const nameEl = document.getElementById("opt-player-name");
+        nameEl.value = state.hasCustomName ? state.playerName : "";
+        document.getElementById("reset-user-confirm-box").hidden = true;
+        syncSettingsUI();
+        document.getElementById("settings-overlay").classList.add("open");
+    }
+
+    function initGeezSwim() {
+        const swim = document.getElementById("geez-swim");
+        if (!swim) return;
+        swim.innerHTML = "";
+        const colors = ["var(--amber)", "var(--cyan)", "var(--violet)"];
+        ABUGIDA.slice(0, 14).forEach((item, idx) => {
+            const span = document.createElement("span");
+            span.className = "swim-glyph";
+            span.textContent = item.char;
+            span.style.left = `${(idx * 7 + 4) % 92}%`;
+            span.style.top = `${(idx * 23 + 10) % 72}%`;
+            span.style.fontSize = `${18 + (idx % 3) * 6}px`;
+            span.style.color = colors[idx % colors.length];
+            span.style.animationDuration = `${7 + (idx % 5) * 2}s`;
+            span.style.animationDelay = `${-(idx * 0.9)}s`;
+            swim.appendChild(span);
+        });
+    }
+
+    function setKeyboardOpen(open) {
+        const sec = document.getElementById("kbd-section");
+        const swim = document.getElementById("geez-swim");
+        if (sec) sec.hidden = !open;
+        if (swim) swim.hidden = open;
+    }
+
+    function consumeInputValue(rawVal) {
+        const val = String(rawVal || "").replace(/[\u200B-\u200D\uFEFF]/g, "");
+        if (!val) return;
+        const ethiopicChars = [...val].filter(ch => DIRECT_CHAR_SET.has(ch));
+        if (ethiopicChars.length) {
+            ethiopicChars.forEach(ch => pushPlayerLetter(ch));
+            return;
+        }
+        [...val].forEach(ch => handleTranslitChar(ch));
+    }
+
+    function bindEvents() {
+        const input = document.getElementById("amharic-input");
+        const submitBtn = document.getElementById("submit-btn");
+        let isComposing = false;
+
+        // Prevent Space/Enter from re-clicking focused toolbar buttons
+        document.addEventListener("click", (e) => {
+            const btn = e.target.closest("button");
+            if (btn) btn.blur();
+        });
+
+        input.addEventListener("compositionstart", () => { isComposing = true; });
+        input.addEventListener("compositionend", () => {
+            isComposing = false;
+            const val = input.value;
+            input.value = "";
+            consumeInputValue(val);
+        });
+
+        input.addEventListener("input", (e) => {
+            if (isComposing || e.isComposing) return;
+            const val = input.value;
+            input.value = "";
+            consumeInputValue(val);
+        });
+
+        input.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? doRedo() : doUndo(); return; }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); doRedo(); return; }
+            if (e.key === "Enter") {
+                e.preventDefault();
+                if (state.phase !== "playing") startSession({ fullReset: false });
+                else checkMatch();
+                return;
+            }
+            if ((e.key === "Backspace" || e.key === "Delete") && input.value === "") {
+                e.preventDefault();
+                doPopLast();
+                return;
+            }
+        });
+
+        // Global shortcuts (Space never restarts anywhere)
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                document.querySelectorAll(".mizan-overlay").forEach(el => el.classList.remove("open"));
+                return;
+            }
+            const posterOpen = document.getElementById("poster-overlay").classList.contains("open");
+            const isTypingField = document.activeElement === input || document.activeElement?.tagName === "INPUT" || document.activeElement?.tagName === "SELECT";
+
+            if (posterOpen && !isTypingField && e.key === "Enter") {
+                e.preventDefault();
+                audio.playSfx("click");
+                startSession({ fullReset: false });
+                return;
+            }
+            const modalOpen = [...document.querySelectorAll(".mizan-overlay")].some(el => el.classList.contains("open"));
+            if (modalOpen || isTypingField) return;
+
+            if (e.key === " ") { e.preventDefault(); return; }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? doRedo() : doUndo(); return; }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); doRedo(); return; }
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+            if (e.key === "Enter") {
+                e.preventDefault();
+                if (state.phase !== "playing") startSession({ fullReset: false });
+                else checkMatch();
+                return;
+            }
+            if (state.phase !== "playing" || !state.active) {
+                if (e.key.length === 1) pulseStartButton();
+                return;
+            }
+            if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); doPopLast(); return; }
+            if (e.key.length === 1) handleTranslitChar(e.key);
+        });
+
+        document.getElementById("arena-start-btn").addEventListener("click", () => {
+            audio.playSfx("click");
+            startSession({ fullReset: false });
+        });
+
+        document.getElementById("timer-refresh-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            audio.playSfx("click");
+            startSession({ fullReset: false });
+        });
+
+        initGeezSwim();
+        const isMobileView = state.deviceMode === "mobile" || (state.deviceMode === "auto" && window.innerWidth <= 768);
+        setKeyboardOpen(!isMobileView);
+
+        document.getElementById("keyboard-btn").addEventListener("click", () => {
+            setKeyboardOpen(document.getElementById("kbd-section").hidden);
+        });
+
+        document.getElementById("left-pan-assembly").addEventListener("click", () => { if (state.anchorPan === "right") setKeyboardOpen(true); });
+        document.getElementById("right-pan-assembly").addEventListener("click", () => { if (state.anchorPan === "left") setKeyboardOpen(true); });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                state.filter = btn.dataset.tier;
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+                renderKeyboard();
+            });
+        });
+
+        document.getElementById("hint-btn").addEventListener("click", () => {
+            const h = state.hintQueue.shift();
+            if (!h || !state.active) return;
+            const diff = sumChars(state.anchorLetters) - sumChars(state.playerLetters);
+            if (h === "hint-2") {
+                const map = getValueMap();
+                const cand = [...ABUGIDA].reverse().find(x => map[x.char].val <= Math.max(0, diff));
+                if (cand) state.hintedChar = cand.char;
+                setBanner(`Diff ~${Math.abs(diff)}`);
+            } else {
+                setBanner(diff > 0 ? `+${diff} needed` : (diff < 0 ? `${diff} over` : "Ready to check"));
+            }
+            audio.playSfx("click");
+            render();
+        });
+
+        document.getElementById("undo-btn").addEventListener("click", doUndo);
+        document.getElementById("redo-btn").addEventListener("click", doRedo);
+        document.getElementById("clear-btn").addEventListener("click", doClear);
+        submitBtn.addEventListener("click", checkMatch);
+        document.getElementById("study-btn").addEventListener("click", openStudyModal);
+        document.getElementById("study-close").addEventListener("click", () => document.getElementById("study-overlay").classList.remove("open"));
+
+        // Dedicated Audio Modal wiring
+        document.getElementById("audio-open-btn").addEventListener("click", () => {
+            document.getElementById("ethio-clear-confirm-box").hidden = true;
+            renderAudioModal();
+            document.getElementById("audio-overlay").classList.add("open");
+        });
+        document.getElementById("audio-close").addEventListener("click", () => document.getElementById("audio-overlay").classList.remove("open"));
+        document.getElementById("ethio-track-select").addEventListener("change", async (e) => {
+            state.activeAudioTrackId = e.target.value;
+            await audio.loadTrack(state.activeAudioTrackId, audio.playing);
+            saveState();
+            renderAudioModal();
+        });
+        document.getElementById("ethio-clear-lib-btn").addEventListener("click", () => {
+            document.getElementById("ethio-clear-confirm-box").hidden = false;
+        });
+        document.getElementById("ethio-clear-cancel").addEventListener("click", () => {
+            document.getElementById("ethio-clear-confirm-box").hidden = true;
+        });
+        document.getElementById("ethio-clear-confirm").addEventListener("click", async () => {
+            const ids = [...state.audioLibrary];
+            state.audioLibrary = [];
+            for (const id of ids) {
+                const tr = audio.findTrack(id);
+                if (tr?.src) await audio.evictOffline(tr.src);
+            }
+            document.getElementById("ethio-clear-confirm-box").hidden = true;
+            saveState();
+            renderAudioModal();
+        });
+        document.getElementById("ethio-play-btn").addEventListener("click", async () => {
+            await audio.togglePlay(state.activeAudioTrackId);
+            renderAudioModal();
+        });
+        document.getElementById("ethio-back-btn").addEventListener("click", () => audio.seekBy(-5));
+        document.getElementById("ethio-fwd-btn").addEventListener("click", () => audio.seekBy(5));
+        document.getElementById("ethio-loop-btn").addEventListener("click", () => {
+            state.audioLoop = !state.audioLoop;
+            audio.setLoop(state.audioLoop);
+            saveState();
+            renderAudioModal();
+        });
+        document.getElementById("ethio-volume").addEventListener("input", (e) => {
+            state.audioVolume = Number(e.target.value);
+            audio.setVolume(state.audioVolume);
+            saveState();
+        });
+        document.getElementById("ethio-sfx-btn").addEventListener("click", () => {
+            state.sfxEnabled = !state.sfxEnabled;
+            audio.setSfxEnabled(state.sfxEnabled);
+            saveState();
+            renderAudioModal();
+        });
+
+        const ethioScrub = document.getElementById("ethio-scrub");
+        let isScrubbing = false;
+        const fmtTime = (sec) => {
+            if (!Number.isFinite(sec) || sec < 0) return "0:00";
+            return `${Math.floor(sec / 60)}:${Math.floor(sec % 60).toString().padStart(2, "0")}`;
+        };
+        ethioScrub.addEventListener("pointerdown", () => { isScrubbing = true; });
+        ethioScrub.addEventListener("input", () => {
+            audio.seekRatio(Number(ethioScrub.value) / 100);
+            const dur = audio.el.duration || 0;
+            document.getElementById("ethio-cur-time").textContent = fmtTime((Number(ethioScrub.value) / 100) * dur);
+        });
+        ethioScrub.addEventListener("pointerup", () => { isScrubbing = false; });
+        ethioScrub.addEventListener("change", () => { isScrubbing = false; });
+        audio.onTime = (cur, dur) => {
+            document.getElementById("ethio-cur-time").textContent = fmtTime(cur);
+            document.getElementById("ethio-dur-time").textContent = fmtTime(dur);
+            if (!isScrubbing && Number.isFinite(dur) && dur > 0) {
+                ethioScrub.value = ((cur / dur) * 100).toFixed(2);
+            }
+        };
+        audio.onState = () => renderAudioModal();
+
+        // Settings modal wiring (single clean listener — no nested duplicate!)
+        document.getElementById("settings-btn").addEventListener("click", openSettingsModal);
+        document.getElementById("settings-close").addEventListener("click", () => document.getElementById("settings-overlay").classList.remove("open"));
+
+        const nameInput = document.getElementById("opt-player-name");
+        nameInput.addEventListener("input", (e) => {
+            const formatted = formatScholarName(e.target.value);
+            e.target.value = formatted;
+            if (formatted.length >= 2) {
+                state.playerName = formatted;
+                state.hasCustomName = true;
+            } else {
+                state.playerName = "Scholar";
+                state.hasCustomName = false;
+            }
+            saveState();
+            drawResultPoster();
+        });
+        nameInput.addEventListener("blur", (e) => {
+            const formatted = formatScholarName(e.target.value);
+            if (formatted.length < 2) {
+                e.target.value = state.hasCustomName ? state.playerName : "";
+            } else {
+                e.target.value = formatted;
+                state.playerName = formatted;
+                state.hasCustomName = true;
+                saveState();
+            }
+            drawResultPoster();
+        });
+
+        const lv3NameInput = document.getElementById("level3-name-input");
+        lv3NameInput.addEventListener("input", (e) => {
+            e.target.value = formatScholarName(e.target.value);
+        });
+
+        document.querySelectorAll("[data-theme-val]").forEach(btn => btn.addEventListener("click", () => {
+            state.theme = btn.dataset.themeVal;
+            audio.playSfx("click");
+            saveState();
+            render();
+        }));
+        document.querySelectorAll("[data-gematria-val]").forEach(btn => btn.addEventListener("click", () => {
+            if (state.gematria === btn.dataset.gematriaVal) return;
+            state.gematria = btn.dataset.gematriaVal;
+            state.score = 0; state.streak = 0; state.bestStreak = 0; state.solved = 0; state.level = 1;
+            audio.playSfx("click");
+            saveState();
+            prepareIdleSession();
+            render();
+        }));
+        document.querySelectorAll("[data-mode-val]").forEach(btn => btn.addEventListener("click", () => {
+            if (state.playMode === btn.dataset.modeVal) return;
+            state.playMode = btn.dataset.modeVal;
+            state.score = 0; state.streak = 0; state.bestStreak = 0; state.solved = 0; state.level = 1;
+            audio.playSfx("click");
+            saveState();
+            prepareIdleSession();
+            render();
+        }));
+        document.querySelectorAll("[data-anchor-val]").forEach(btn => btn.addEventListener("click", () => {
+            state.anchorPan = btn.dataset.anchorVal;
+            audio.playSfx("click");
+            saveState();
+            render();
+        }));
+        document.querySelectorAll("[data-device-val]").forEach(btn => btn.addEventListener("click", () => {
+            state.deviceMode = btn.dataset.deviceVal;
+            const mob = state.deviceMode === "mobile" || (state.deviceMode === "auto" && window.innerWidth <= 768);
+            setKeyboardOpen(!mob);
+            audio.playSfx("click");
+            saveState();
+            render();
+        }));
+
+        document.getElementById("toggle-save-progress").addEventListener("click", () => {
+            state.saveProgress = !state.saveProgress;
+            state.savePromptAnswered = true;
+            saveState();
+            syncSettingsUI();
+        });
+        document.getElementById("reset-progress-btn").addEventListener("click", () => {
+            document.getElementById("reset-user-confirm-box").hidden = false;
+        });
+        document.getElementById("reset-user-cancel").addEventListener("click", () => {
+            document.getElementById("reset-user-confirm-box").hidden = true;
+        });
+        document.getElementById("reset-user-confirm").addEventListener("click", () => {
+            document.getElementById("reset-user-confirm-box").hidden = true;
+            document.getElementById("settings-overlay").classList.remove("open");
+            state.score = 0; state.streak = 0; state.bestStreak = 0; state.solved = 0; state.level = 1;
+            state.savePromptAnswered = false; state.level3NamePrompted = false;
+            saveState();
+            prepareIdleSession();
+        });
+
+        // Poster consent + Level-3 name prompt wiring
+        document.getElementById("consent-save-btn").addEventListener("click", () => {
+            state.saveProgress = true;
+            state.savePromptAnswered = true;
+            saveState();
+            document.getElementById("save-consent-box").hidden = true;
+            syncSettingsUI();
+        });
+        document.getElementById("consent-skip-btn").addEventListener("click", () => {
+            state.saveProgress = false;
+            state.savePromptAnswered = true;
+            saveState();
+            document.getElementById("save-consent-box").hidden = true;
+            syncSettingsUI();
+        });
+        document.getElementById("level3-name-save").addEventListener("click", () => {
+            const val = formatScholarName(lv3NameInput.value);
+            if (val.length >= 2) {
+                state.playerName = val;
+                state.hasCustomName = true;
+                document.getElementById("opt-player-name").value = val;
+            }
+            state.level3NamePrompted = true;
+            saveState();
+            document.getElementById("level3-name-box").hidden = true;
+            openPosterModal(false);
+        });
+        document.getElementById("level3-name-skip").addEventListener("click", () => {
+            state.level3NamePrompted = true;
+            saveState();
+            document.getElementById("level3-name-box").hidden = true;
+        });
+
+        document.getElementById("poster-open-btn").addEventListener("click", () => openPosterModal(false));
+        document.getElementById("poster-close").addEventListener("click", () => document.getElementById("poster-overlay").classList.remove("open"));
+        document.getElementById("play-again-btn").addEventListener("click", () => startSession({ fullReset: false }));
+        document.getElementById("restart-lv1-btn").addEventListener("click", () => startSession({ fullReset: true }));
+
+        document.getElementById("download-poster-btn").addEventListener("click", () => {
+            const canvas = document.getElementById("poster-canvas");
+            const filename = `mizan-poster-${todayKey()}.png`;
+            try {
+                if (canvas.toBlob) {
+                    canvas.toBlob((blob) => {
+                        if (!blob) { setBanner("Logo blocks PNG export (CORS)", "warn"); return; }
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement("a");
+                        a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    }, "image/png");
+                } else {
+                    const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+                }
+            } catch (_) {
+                setBanner("Logo blocks PNG export (CORS)", "warn");
+            }
+        });
+
+        document.getElementById("copy-summary-btn").addEventListener("click", async () => {
+            const lvText = state.level >= MAX_LEVEL ? "Level 99 MAX" : `Level ${state.level}`;
+            const scaleLabel = state.gematria === "1-800" ? "Standard 1–800" : "Common 1–26";
+            const text = `⚖ MIZAN (${scaleLabel} • ${state.playMode.toUpperCase()})\n${state.playerName} | ${todayKey()}\nScore: ${state.score} | ${lvText} | Streak: ${state.bestStreak}\n${GAME_LINK}`;
+            let copied = false;
+            if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(text); copied = true; } catch (_) {} }
+            if (!copied) {
+                const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+                document.body.appendChild(ta); ta.select();
+                try { copied = document.execCommand("copy"); } catch (_) {}
+                ta.remove();
+            }
+            setBanner(copied ? "Copied" : "Copy ready", copied ? "ok" : "");
+            const copyIcon = document.getElementById("copy-icon-svg");
+            if (copyIcon && copied) {
+                const prevHtml = copyIcon.innerHTML;
+                copyIcon.innerHTML = `<path d="M20 6 9 17l-5-5"/>`;
+                setTimeout(() => { copyIcon.innerHTML = prevHtml; }, 1200);
+            }
+        });
+    }
+
+    loadState();
+    bindEvents();
+    prepareIdleSession();
+})();
+</script>
+</body>
+</html>

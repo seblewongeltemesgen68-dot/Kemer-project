@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qemere Academies</title>
+  <link rel="stylesheet" href="css/portal.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="assets/images/logo/qemere_academy.png" alt="Qemere Academies logo" class="brand-logo" />
+      <span>Qemere Academies</span>
+    </a>
+    <nav class="nav-actions" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#placement-form-section" class="nav-partner">Request Placement</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="diamond-crest">
+      <span>&#9670;</span>
+      <span>Indigenous Knowledge &amp; Scholar Portal</span>
+      <span>&#9670;</span>
+    </div>
+    <h1>Qemere Academies</h1>
+    <p>
+      Discover traditional disciplines taught by scholars and schools. Submit a placement request
+      to coordinate enrollment and receive your Telegram or email contact to continue.
+    </p>
+    <div class="search-box">
+      <input
+        type="search"
+        id="portal-search"
+        placeholder="Search Ge'ez Gematria, Astronomy, Ge'ez..."
+        aria-label="Search courses"
+      />
+    </div>
+  </section>
+
+  <main class="portal-main" id="courses">
+    <div class="course-grid">
+      <!-- Card 1: Ge'ez Gematria -->
+      <article class="course-card" data-course="Ge'ez Gematria">
+        <div class="poster-box">
+          <img src="assets/images/academies/courses/gematria.png" alt="Ge'ez Gematria course poster" />
+          <div class="card-badges">
+            <div class="diamond-numeral"><span>፩</span></div>
+            <span class="status-tag">BATCH TBD · ROUTED VIA QEMERE</span>
+          </div>
+        </div>
+        <div class="card-content">
+          <div>
+            <h2 class="course-title">Ge'ez Gematria</h2>
+            <p class="course-summary">
+              Study Ethiopian alphabetic numerics, symbolic values, and structured Gematria traditions.
+            </p>
+          </div>
+
+          <div class="scholar-box">
+            <img src="assets/images/academies/teachers/rodas.png" alt="Dr. Rodas Tadese portrait" class="scholar-avatar" />
+            <div>
+              <div class="scholar-name">Dr. Rodas Tadese</div>
+              <div class="scholar-note">Author &amp; researcher in Ge'ez studies and traditional numerology.</div>
+            </div>
+          </div>
+
+          <div class="meta-strip">
+            <div><small>Format</small><strong>Live Cohort</strong></div>
+            <div><small>Schedule</small><strong>TBD</strong></div>
+            <div><small>Access</small><strong>Guided</strong></div>
+          </div>
+
+          <button type="button" class="action-btn select-course-btn">Request Placement &rarr;</button>
+        </div>
+      </article>
+
+      <!-- Card 2: Astronomy -->
+      <article class="course-card" data-course="Astronomy">
+        <div class="poster-box">
+          <img src="assets/images/academies/courses/astronomy.png" alt="Astronomy course poster" />
+          <div class="card-badges">
+            <div class="diamond-numeral"><span>፪</span></div>
+            <span class="status-tag">BATCH TBD · ROUTED VIA QEMERE</span>
+          </div>
+        </div>
+        <div class="card-content">
+          <div>
+            <h2 class="course-title">Astronomy</h2>
+            <p class="course-summary">
+              Explore celestial observations, traditional calendar computation, and astronomical concepts.
+            </p>
+          </div>
+
+          <div class="scholar-box">
+            <img src="assets/images/academies/teachers/getnet.png" alt="Dr. Getinet Feleke portrait" class="scholar-avatar" />
+            <div>
+              <div class="scholar-name">Dr. Getinet Feleke</div>
+              <div class="scholar-note">Astrophysicist &amp; educator connected with astronomy and calendar studies.</div>
+            </div>
+          </div>
+
+          <div class="meta-strip">
+            <div><small>Format</small><strong>Live Cohort</strong></div>
+            <div><small>Schedule</small><strong>TBD</strong></div>
+            <div><small>Access</small><strong>Guided</strong></div>
+          </div>
+
+          <button type="button" class="action-btn select-course-btn">Request Placement &rarr;</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Placement Request Form -->
+    <section id="placement-form-section" class="intake-section" aria-labelledby="intake-heading">
+      <h2 id="intake-heading">&#9670; Course Placement Request</h2>
+      <p>
+        Fill out your details below. Once submitted, your coordinator's Telegram username and email will appear for direct follow-up.
+      </p>
+
+      <form id="portal-intake-form">
+        <div class="field">
+          <label for="selected-course">Course</label>
+          <select id="selected-course" name="course">
+            <option value="Ge'ez Gematria">Ge'ez Gematria — Dr. Rodas Tadese</option>
+            <option value="Astronomy">Astronomy — Dr. Getinet Feleke</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="full-name">Full Name</label>
+          <input type="text" id="full-name" name="fullName" required placeholder="Your name" />
+        </div>
+
+        <div class="field">
+          <label for="user-contact">Your Telegram or Phone</label>
+          <input type="text" id="user-contact" name="contact" required placeholder="@username or phone number" />
+        </div>
+
+        <div class="field">
+          <label for="notes">Notes / Questions</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Share your learning goal or questions about schedule/enrollment..."></textarea>
+        </div>
+
+        <button type="submit" class="action-btn">Submit &amp; Show Coordinator Contact &rarr;</button>
+      </form>
+
+      <div id="coordinator-contact-box" class="handoff-result" hidden>
+        <strong>Next Step:</strong> Reach out to coordinate enrollment and batch status:
+        <div class="contact-details">
+          <div>Telegram: <a id="coordinator-telegram-link" href="#" target="_blank" rel="noopener noreferrer"></a></div>
+          <div>Email: <a id="coordinator-email-link" href="#"></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/portal.js"></script>
+</body>
+</html>
